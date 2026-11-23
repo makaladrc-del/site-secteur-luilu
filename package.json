@@ -1,0 +1,8 @@
+{
+  "name": "site-secteur-luilu",
+  "private": true,
+  "description": "Site du Secteur de Luilu — généré à partir du contenu géré dans /admin (Decap CMS)",
+  "scripts": { "build": "node build.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "sharp": "0.34.5" }
+}

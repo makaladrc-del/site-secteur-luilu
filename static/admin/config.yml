@@ -1,0 +1,155 @@
+# Espace d'administration du site du Secteur de Luilu (Decap CMS)
+# Chaque publication enregistre un fichier dans le dépôt GitHub ; Netlify reconstruit le site en 1 à 2 minutes.
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    create: "Ajout {{collection}} : {{slug}}"
+    update: "Modification {{collection}} : {{slug}}"
+    delete: "Suppression {{collection}} : {{slug}}"
+    uploadMedia: "Ajout du fichier {{path}}"
+    deleteMedia: "Suppression du fichier {{path}}"
+
+locale: fr
+site_url: https://bespoke-llama-fa1160.netlify.app
+display_url: https://bespoke-llama-fa1160.netlify.app
+logo_url: /assets/d8fe3bad72e2dea5241bcea2ebae5e46.webp
+media_folder: static/uploads
+public_folder: /uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: realisations
+    label: Réalisations
+    label_singular: réalisation
+    description: "Les actions du secteur, avec photo de couverture et, si vous le souhaitez, un article complet et une galerie."
+    folder: content/realisations
+    extension: json
+    format: json
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: title
+    summary: "{{date | date('DD.MM.YYYY')}} · {{title}}"
+    sortable_fields: [date, title]
+    editor: { preview: false }
+    fields:
+      - { label: Titre, name: title, widget: string }
+      - { label: Date de publication, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
+      - { label: Catégories, name: categories, widget: select, multiple: true, min: 1, default: [vielocale],
+          options: [ { label: Éducation, value: education }, { label: Environnement, value: environnement }, { label: Santé, value: sante },
+                     { label: Vie locale, value: vielocale }, { label: Emploi, value: emploi }, { label: Faits divers, value: faits } ] }
+      - { label: Localité, name: localite, widget: string, hint: "Ex. : Mwanfwe, Kawama · Kisenda, Golf Plateau" }
+      - { label: Photo de couverture, name: image, widget: image, hint: "Photo horizontale de préférence. Elle est réduite et optimisée automatiquement." }
+      - { label: Description de la photo, name: alt, widget: string, required: false, hint: "Ce que montre la photo, pour les personnes malvoyantes (ex. : « La cheffe de secteur remet des kits aux élèves »)." }
+      - { label: Cadrage de la photo, name: cadrage, widget: select, default: center, required: false,
+          options: [ { label: Centre, value: center }, { label: Haut, value: "center 20%" }, { label: Un peu plus haut, value: "center 30%" }, { label: Bas, value: "center 80%" } ] }
+      - { label: Résumé, name: resume, widget: text, hint: "Deux phrases au plus. Affiché sur la carte de la page d'accueil." }
+      - { label: À la une (carrousel de l'accueil), name: a_la_une, widget: boolean, default: false, required: false, hint: "Quatre réalisations au plus apparaissent dans le grand carrousel." }
+      - { label: Publié sur le site, name: publie, widget: boolean, default: true, required: false }
+      - label: Article complet (facultatif)
+        name: corps
+        widget: markdown
+        required: false
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list]
+        editor_components: []
+        modes: [rich_text]
+        hint: "Si vous remplissez ce texte ou la galerie, une page dédiée est créée pour cette réalisation."
+      - { label: Chapô (facultatif), name: chapo, widget: text, required: false, hint: "Phrase d'introduction sous le titre de l'article. À défaut, le résumé est utilisé." }
+      - { label: Légende de la photo (facultatif), name: legende, widget: string, required: false, hint: "Ex. : Groupement Mwanfwe, 31.08.2026" }
+      - { label: Date de l'événement (facultatif), name: date_evenement, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true, required: false }
+      - label: Informations clés (facultatif)
+        name: infos
+        widget: list
+        required: false
+        summary: "{{fields.label}} : {{fields.valeur}}"
+        fields:
+          - { label: Intitulé, name: label, widget: string, hint: "Ex. : Bénéficiaires" }
+          - { label: Valeur, name: valeur, widget: string }
+      - label: Galerie de photos (facultatif)
+        name: galerie
+        widget: list
+        required: false
+        field: { label: Photo, name: photo, widget: image }
+      - { label: Lien externe (facultatif), name: lien, widget: string, required: false, hint: "Utilisé seulement s'il n'y a ni article ni galerie (ex. : ancienne page secteurdeluilu.cd)." }
+
+  - name: videos
+    label: Vidéos
+    label_singular: vidéo
+    description: "Reportages publiés sur YouTube. Sur le site, la carte affiche la couverture, le titre et le résumé, et le clic ouvre la vidéo sur YouTube."
+    folder: content/videos
+    extension: json
+    format: json
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: title
+    summary: "{{date | date('DD.MM.YYYY')}} · {{title}}"
+    sortable_fields: [date, title]
+    editor: { preview: false }
+    fields:
+      - { label: Titre, name: title, widget: string }
+      - { label: Lien YouTube, name: lien, widget: string, hint: "Copiez l'adresse de la vidéo, par ex. https://www.youtube.com/watch?v=… ou https://youtu.be/…" }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true, required: false }
+      - { label: Résumé, name: resume, widget: text, required: false, hint: "Deux ou trois phrases affichées sous le titre." }
+      - { label: Image de couverture (facultatif), name: couverture, widget: image, required: false, hint: "Laissez vide pour reprendre automatiquement la miniature YouTube." }
+      - { label: Cadrage de la couverture, name: cadrage, widget: select, default: center, required: false,
+          options: [ { label: Centre, value: center }, { label: Haut, value: "center 25%" }, { label: Bas, value: "center 80%" } ] }
+      - { label: Rubrique (si pas de date), name: rubrique, widget: string, required: false, hint: "Ex. : Agropastoral, Éducation. Affichée à la place de la date." }
+      - { label: Publié sur le site, name: publie, widget: boolean, default: true, required: false }
+
+  - name: appels
+    label: Appels d'offres
+    label_singular: appel d'offres
+    folder: content/appels
+    extension: json
+    format: json
+    create: true
+    slug: "{{reference}}"
+    identifier_field: title
+    summary: "{{reference}} · {{title}}"
+    sortable_fields: [date_publication, reference]
+    editor: { preview: false }
+    fields:
+      - { label: Référence, name: reference, widget: string, hint: "Ex. : AAO-010-T-CGPMP-SL-026" }
+      - { label: Nature, name: type, widget: select, default: TRAVAUX,
+          options: [ { label: Travaux, value: TRAVAUX }, { label: Fournitures, value: FOURNITURES }, { label: Services, value: SERVICES } ] }
+      - { label: Objet, name: title, widget: string }
+      - { label: Résumé, name: resume, widget: text }
+      - { label: Date de publication, name: date_publication, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
+      - { label: Date limite de dépôt, name: date_limite, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true, required: false, hint: "Affichée en rouge ; devient « Clôturé le … » une fois la date passée." }
+      - { label: Dossier d'appel d'offres (PDF), name: document, widget: file, required: false, hint: "S'il est joint, le clic sur l'avis ouvre le PDF." }
+      - { label: Lien (si pas de PDF), name: lien, widget: string, required: false }
+      - { label: Publié sur le site, name: publie, widget: boolean, default: true, required: false }
+
+  - name: annonces
+    label: Annonces
+    label_singular: annonce
+    folder: content/annonces
+    extension: json
+    format: json
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: title
+    summary: "{{date | date('DD.MM.YYYY')}} · {{title}}"
+    sortable_fields: [date, title]
+    editor: { preview: false }
+    fields:
+      - { label: Titre, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
+      - { label: Rubrique, name: rubrique, widget: string, hint: "Ex. : Hygiène publique, Agriculture, Jeunesse" }
+      - { label: Texte court, name: resume, widget: text }
+      - { label: Lien (facultatif), name: lien, widget: string, required: false }
+      - { label: Publié sur le site, name: publie, widget: boolean, default: true, required: false }
+
+  - name: reglages
+    label: Réglages
+    editor: { preview: false }
+    files:
+      - label: Réglages du site
+        name: site
+        file: content/reglages.json
+        fields:
+          - { label: Adresse du site, name: url_site, widget: string, hint: "Utilisée pour les liens de partage. À changer en https://secteurdeluilu.cd quand le domaine pointera vers Netlify." }
+          - { label: Chaîne YouTube du secteur, name: chaine_youtube, widget: string, hint: "Lien du bouton « Toutes les vidéos »." }

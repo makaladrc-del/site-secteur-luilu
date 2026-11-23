@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Secteur de Luilu — Accueil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap">
+<style>
+:root{--bg:#F7F4EE;--card:#FDFBF7;--raised:#EFE9DF;--line:rgba(31,27,22,.09);--line2:rgba(31,27,22,.16);--tx:#1F1B16;--tx2:#5E554A;--tx3:#766C60;--acc:#0000FD;--acch:#0000C4;--acct:rgba(0,0,253,.06);--red:#C40000;--ink:#1C1A17;--ink2:#2A2622;--itx:#EFE9DE;--itx2:#AAA398;--ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth}
+body{margin:0;background:#F7F4EE}
+a{color:#0000FD}a:hover{color:#0000C4}
+.num{font-variant-numeric:tabular-nums}
+.serif{font-family:'Inter Tight','Inter',system-ui,sans-serif;font-weight:600 !important;letter-spacing:-0.02em}
+.lnk{text-decoration:none;transition:color .15s var(--ease)}
+.lnk:hover{text-decoration:underline;text-underline-offset:3px}
+.navl{transition:color .15s var(--ease),box-shadow .15s var(--ease)}
+.navl:hover{color:#FFFFFF !important}
+.btnp{transition:background-color .15s var(--ease),transform .12s var(--ease)}
+.btnp:hover{background:#0000C4 !important;color:#FFFFFF !important}
+.btnp:active,.btns:active,.ibtn:active{transform:scale(.98)}
+.btns{transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .12s var(--ease)}
+.btns:hover{background:#EFE9DF !important}
+.ibtn{transition:background-color .15s var(--ease),transform .12s var(--ease)}
+.ibtn:hover{background:#EFE9DF !important}
+.ibtn-d:hover{background:#2A2622 !important}
+.rowh{transition:background-color .15s var(--ease)}
+.rowh:hover{background:#EFE9DF}
+.card-h .img-h{transition:transform .7s var(--ease)}
+.card-h:hover .img-h{transform:scale(1.04)}
+.arr{transition:transform .2s var(--ease)}
+.lnk:hover .arr,.btnp:hover .arr,.card-h:hover .arr{transform:translateX(3px)}
+.rv .st{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in .st{opacity:1;transform:none}
+.d1{transition-delay:.08s !important}.d2{transition-delay:.16s !important}.d3{transition-delay:.24s !important}
+.kb{transition:opacity .9s var(--ease),visibility .9s var(--ease),transform 9s linear}
+.w{display:inline-block;opacity:0;transform:translateY(.35em);animation:wordin .8s var(--ease) forwards}
+@keyframes wordin{to{opacity:1;transform:none}}
+.fillA{animation:fillA 7s linear forwards}.fillB{animation:fillB 7s linear forwards}
+@keyframes fillA{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fillB{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pz .fillA,.pz .fillB{animation-play-state:paused}
+.ind{transition:transform .4s var(--ease),opacity .2s var(--ease)}
+.draw{transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease)}
+.rv.in .draw{transform:scaleX(1)}
+.bA{animation:bumpA .4s var(--ease)}.bB{animation:bumpB .4s var(--ease)}
+@keyframes bumpA{40%{transform:scale(1.3)}}@keyframes bumpB{40%{transform:scale(1.3)}}
+.mi{animation:enter .35s var(--ease) both}
+.wd{display:inline-block;white-space:nowrap;perspective:600px}
+.lt{display:inline-block;transform-origin:50% 100%;backface-visibility:hidden}
+.on .lt{animation:lift .7s var(--ease) both}
+@keyframes lift{from{opacity:0;transform:translateY(.45em) rotateX(-90deg)}60%{opacity:1}to{opacity:1;transform:none}}
+.on .meta{animation:enter .5s var(--ease) both}
+.slt{transition:color .15s var(--ease)}
+.slt:hover{color:#FFFFFF !important}
+.btns-d{transition:background-color .15s var(--ease)}.btns-d:hover{background:#2A2622 !important}
+.carr{flex:none;width:32px;height:32px;border-radius:16px;background:#0000FD;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;transition:background-color .15s var(--ease)}
+.carr svg{transition:transform .2s var(--ease)}
+a:hover .carr{background:#0000C4}a:hover .carr svg{transform:translateX(2px)}
+.ql{transition:background-color .2s var(--ease)}.ql:hover{background:#1C1A17}
+.bandimg{transform:scale(1.08);transition:transform 2.4s var(--ease)}
+.rv.in .bandimg{transform:none}
+@media (max-width:860px){.veil{background:rgba(20,18,16,.6) !important}.mosaic{grid-template-columns:1fr !important;grid-auto-rows:240px !important}.mosaic>a{grid-column:auto !important;grid-row:auto !important}.mosaic>a:first-child{grid-row:span 2 !important}}
+.card-h:hover .ttl-h{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.vrow{transition:background-color .15s var(--ease)}
+.vrow:hover{background:#2A2622 !important}
+.tab{transition:color .15s var(--ease),box-shadow .15s var(--ease)}
+.tab:hover{color:#1F1B16 !important}
+.xf{transition:opacity .5s var(--ease),visibility .5s var(--ease)}
+.drawer{animation:slidein .3s var(--ease)}
+@keyframes slidein{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.ovl{animation:fadein .2s var(--ease)}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.enter{animation:enter .45s var(--ease) both}
+.e2{animation-delay:.05s}.e3{animation-delay:.1s}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+input:focus,textarea:focus{outline:none;border-color:#0000FD !important;box-shadow:0 0 0 3px rgba(0,0,253,.12)}
+:focus-visible{outline:2px solid #0000FD;outline-offset:2px}
+.hscroll{scrollbar-width:none}.hscroll::-webkit-scrollbar{display:none}
+.topnav{display:flex}.mob{display:none !important}
+@media (max-width:1199px){.topnav{display:none !important}.mob{display:inline-flex !important}.desk{display:none !important}}
+@media (max-width:860px){.stack{flex-direction:column !important;align-items:stretch !important}.stack>*{flex-basis:auto !important;max-width:none !important}.hide-md{display:none !important}.aorow{grid-template-columns:1fr !important;gap:8px !important}.aohead{display:none !important}}
+@media (max-width:560px){.hide-sm{display:none !important}.hdr{gap:12px !important;padding:0 16px !important}.caprow{flex-direction:column !important}.facts{gap:20px 24px !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important}.facts dd{font-size:28px !important}.arow{grid-template-columns:1fr !important;gap:4px !important}}
+@media (prefers-reduced-motion:reduce){.bandimg{transform:none;transition:none}html{scroll-behavior:auto}.enter,.drawer,.ovl,.w,.mi,.bA,.bB,.fillA,.fillB,.on .lt,.on .meta{animation:none}.w{opacity:1;transform:none}.xf,.kb,.ind,.draw,.rv .st,.card-h .img-h{transition:none}.rv .st{opacity:1;transform:none}.draw{transform:none}.kb{transform:none !important}}
+</style>
+</helmet>
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #1F1B16; background: #F7F4EE; min-height: 100vh; overflow-x: clip; font-size: 15px; line-height: 1.5">
+
+<!-- ============ BARRE INSTITUTIONNELLE ============ -->
+<div style="background: #141210; border-bottom: 1px solid rgba(239,233,222,.1); font-size: 13px; color: #AAA398">
+<div style="max-width: 1320px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px">
+<span>Province du Lualaba<span class="hide-sm"> · Territoire de Mutshatsha · RD Congo</span></span>
+<div style="display: flex; align-items: center; gap: 20px">
+<a href="#boutique" onClick="{{goShop}}" class="lnk" style="color: #EFE9DE">Boutique en ligne : <span style="color: #FF8A80; font-weight: 500">−10 %</span> sur vos achats</a>
+<a href="mailto:info@secteurdeluilu.cd" class="lnk hide-md" style="color: #AAA398">info@secteurdeluilu.cd</a>
+</div>
+</div>
+</div>
+
+<!-- ============ NAVIGATION ============ -->
+<header style="position: sticky; top: 0; z-index: 30; background: rgba(20,18,16,.94); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(239,233,222,.1); color: #EFE9DE; box-shadow: {{hdrShadow}}; transition: box-shadow .3s cubic-bezier(.22,1,.36,1)">
+<div class="hdr" style="max-width: 1320px; margin: 0 auto; padding: 0 24px; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="#top" onClick="{{goTop}}" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF; flex: none">
+<img src="/_blob/d8fe3bad72e2dea5241bcea2ebae5e46" alt="Logo du Secteur de Luilu" style="width: 44px; height: 44px; display: block; background: #FFFFFF; border-radius: 22px; padding: 2px">
+<span style="display: flex; flex-direction: column; line-height: 1.2">
+<span style="font-size: 17px; font-weight: 600">Secteur de Luilu</span>
+<span class="hide-sm" style="font-size: 12px; color: #AAA398">Administration du secteur</span>
+</span>
+</a>
+<nav aria-label="Navigation principale" class="topnav" style="align-items: center; gap: 24px; height: 72px">
+<sc-for list="{{navTop}}" as="l" hint-placeholder-count="8">
+<a class="navl" href="{{l.href}}" onClick="{{l.go}}" aria-current="{{l.current}}" style="display: inline-flex; align-items: center; height: 72px; color: {{l.hfg}}; box-shadow: {{l.hsh}}; text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap">{{l.label}}</a>
+</sc-for>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px; flex: none">
+<button type="button" class="ibtn ibtn-d desk" aria-label="Rechercher une réalisation" onClick="{{openMenu}}" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid rgba(239,233,222,.22); background: transparent; color: #EFE9DE; display: inline-flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+</button>
+<button type="button" class="ibtn ibtn-d" aria-label="{{cartLabel}}" onClick="{{openCart}}" style="position: relative; width: 40px; height: 40px; border-radius: 8px; border: 1px solid rgba(239,233,222,.22); background: transparent; color: #EFE9DE; display: inline-flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+<sc-if value="{{hasCart}}" hint-placeholder-val="{{ false }}">
+<span class="num {{bump}}" style="position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: #0000FD; color: #FFFFFF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{cartCount}}</span>
+</sc-if>
+</button>
+<button type="button" class="btns btns-d mob" aria-label="Ouvrir le menu" aria-expanded="{{menuExpanded}}" onClick="{{openMenu}}" style="align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); background: transparent; cursor: pointer; font-family: inherit; font-weight: 500; font-size: 14px; color: #EFE9DE">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+Menu
+</button>
+<a class="btnp hide-sm" href="#contact" onClick="{{goContact}}" style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 8px; background: #0000FD; color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 14px">Contact</a>
+</div>
+</div>
+</header>
+
+<!-- ============ MENU LATÉRAL ============ -->
+<sc-if value="{{menu}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 60; display: flex; justify-content: flex-end">
+<button type="button" aria-label="Fermer le menu" onClick="{{closeMenu}}" class="ovl" style="position: absolute; inset: 0; border: none; padding: 0; background: rgba(28,26,23,.4); cursor: pointer"></button>
+<aside role="dialog" aria-modal="true" aria-label="Menu du site" class="drawer" style="position: relative; width: min(400px, 100%); height: 100%; background: #F7F4EE; display: flex; flex-direction: column; overflow-y: auto; border-left: 1px solid rgba(31,27,22,.09)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px; height: 72px; border-bottom: 1px solid rgba(31,27,22,.09); flex: none">
+<span style="font-size: 17px; font-weight: 600">Secteur de Luilu</span>
+<button type="button" class="ibtn" aria-label="Fermer le menu" onClick="{{closeMenu}}" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); background: transparent; color: #1F1B16; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+<form onSubmit="{{doSearch}}" style="padding: 24px 24px 8px; display: flex; flex-direction: column; gap: 8px">
+<label for="m-search" style="font-size: 13px; font-weight: 500; color: #5E554A">Rechercher une réalisation</label>
+<div style="display: flex; gap: 8px">
+<input id="m-search" type="search" placeholder="Kits scolaires, Mupanja" value="{{q}}" onChange="{{onQ}}" style="flex: 1 1 120px; min-width: 0; height: 44px; border: 1px solid rgba(31,27,22,.16); border-radius: 8px; background: #FDFBF7; padding: 0 12px; font-family: inherit; font-size: 15px; color: #1F1B16">
+<button type="submit" class="btnp" aria-label="Lancer la recherche" style="width: 44px; height: 44px; border-radius: 8px; border: none; background: #0000FD; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+</button>
+</div>
+</form>
+<nav aria-label="Menu principal" style="padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{nav}}" as="l" hint-placeholder-count="9">
+<a href="{{l.href}}" onClick="{{l.go}}" aria-current="{{l.current}}" class="rowh mi" style="animation-delay: {{l.dl}}; display: flex; align-items: center; height: 44px; padding: 0 8px; border-radius: 8px; background: {{l.mbg}}; color: #1F1B16; text-decoration: none; font-size: 16px; font-weight: {{l.mw}}">{{l.label}}</a>
+</sc-for>
+</nav>
+<div style="padding: 24px 24px 24px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 500; color: #5E554A">Réalisations par domaine</span>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{mcats}}" as="c" hint-placeholder-count="7">
+<a href="#realisations" onClick="{{c.go}}" class="rowh" style="display: flex; align-items: center; justify-content: space-between; height: 36px; padding: 0 8px; margin: 0 -8px; border-radius: 8px; color: #1F1B16; text-decoration: none; font-size: 14px">{{c.label}}<span class="num" style="color: #766C60; font-size: 13px">{{c.count}}</span></a>
+</sc-for>
+</div>
+</div>
+<div style="margin-top: auto; padding: 24px; border-top: 1px solid rgba(31,27,22,.09); display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+<span style="color: #5E554A">03, av. Mwimbi, Q/ Kasania, Lualaba Mupanja</span>
+<a href="mailto:info@secteurdeluilu.cd" class="lnk" style="font-weight: 500">info@secteurdeluilu.cd</a>
+</div>
+</aside>
+</div>
+</sc-if>
+
+<!-- ============ PANIER / COMMANDE ============ -->
+<sc-if value="{{cartOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 65; display: flex; justify-content: flex-end">
+<button type="button" aria-label="Fermer le panier" onClick="{{closeCart}}" class="ovl" style="position: absolute; inset: 0; border: none; padding: 0; background: rgba(28,26,23,.4); cursor: pointer"></button>
+<aside role="dialog" aria-modal="true" aria-label="Panier et commande" class="drawer" style="position: relative; width: min(480px, 100%); height: 100%; background: #F7F4EE; display: flex; flex-direction: column; overflow-y: auto; border-left: 1px solid rgba(31,27,22,.09)">
+<div style="position: sticky; top: 0; z-index: 2; background: #F7F4EE; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px; height: 72px; border-bottom: 1px solid rgba(31,27,22,.09); flex: none">
+<div style="display: flex; align-items: center; gap: 12px">
+<sc-if value="{{stepCheckout}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="ibtn" aria-label="Retour au panier" onClick="{{backToCart}}" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); background: transparent; color: #1F1B16; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+</sc-if>
+<div style="display: flex; flex-direction: column; line-height: 1.3">
+<span style="font-size: 17px; font-weight: 600">{{cartTitle}}</span>
+<span class="num" style="font-size: 13px; color: #766C60">{{cartSub}}</span>
+</div>
+</div>
+<button type="button" class="ibtn" aria-label="Fermer le panier" onClick="{{closeCart}}" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); background: transparent; color: #1F1B16; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+
+<p style="margin: 16px 24px 0; font-size: 14px; color: #5E554A"><span style="color: #C40000; font-weight: 500">−10 %</span> appliqué sur tous les achats faits sur le site</p>
+
+<sc-if value="{{stepCartEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 48px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+<span style="font-size: 17px; font-weight: 500">Votre panier est vide</span>
+<span style="font-size: 15px; color: #5E554A">Viande de porc, farine de maïs ou poisson frais : les produits du secteur sont dans la boutique.</span>
+<button type="button" class="btnp" onClick="{{goShop}}" style="margin-top: 8px; height: 44px; padding: 0 20px; border-radius: 8px; border: none; background: #0000FD; color: #FFFFFF; font-family: inherit; font-weight: 500; font-size: 15px; cursor: pointer">Voir les produits</button>
+</div>
+</sc-if>
+
+<sc-if value="{{stepCart}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="2">
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(31,27,22,.09)">
+<span style="flex: none; width: 56px; height: 56px; border-radius: 8px; overflow: hidden; background: #EFE9DF">
+<sc-if value="{{l.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{l.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
+</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 15px; font-weight: 500">{{l.name}}</span>
+<span class="num" style="font-size: 13px; color: #766C60"><s style="margin-right: 4px">{{l.priceOld}}</s> {{l.priceNew}} / {{l.per}}</span>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 4px">
+<div style="display: flex; align-items: center; border: 1px solid rgba(31,27,22,.16); border-radius: 8px; height: 32px">
+<button type="button" class="ibtn" aria-label="{{l.decLabel}}" onClick="{{l.dec}}" style="width: 32px; height: 30px; border: none; border-radius: 7px 0 0 7px; background: transparent; font-size: 16px; cursor: pointer; color: #1F1B16">−</button>
+<span class="num" style="min-width: 28px; text-align: center; font-size: 14px">{{l.qty}}</span>
+<button type="button" class="ibtn" aria-label="{{l.incLabel}}" onClick="{{l.inc}}" style="width: 32px; height: 30px; border: none; border-radius: 0 7px 7px 0; background: transparent; font-size: 16px; cursor: pointer; color: #1F1B16">+</button>
+</div>
+<button type="button" onClick="{{l.remove}}" class="lnk" style="border: none; background: none; padding: 4px 0; font-family: inherit; font-size: 13px; color: #5E554A; cursor: pointer">Retirer</button>
+</div>
+</div>
+<span class="num" style="font-size: 15px; font-weight: 500; white-space: nowrap">{{l.lineNew}}</span>
+</div>
+</sc-for>
+</div>
+
+<div role="radiogroup" aria-label="Mode de réception" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{shipOpts}}" as="s" hint-placeholder-count="2">
+<button type="button" role="radio" aria-checked="{{s.checked}}" onClick="{{s.pick}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px; border-radius: 10px; border: 1px solid {{s.bd}}; background: {{s.bg}}; box-shadow: {{s.sh}}; text-align: left; cursor: pointer; font-family: inherit; color: #1F1B16">
+<span style="font-size: 14px; font-weight: 500">{{s.label}}</span>
+<span class="num" style="font-size: 13px; color: #766C60">{{s.note}}</span>
+</button>
+</sc-for>
+</div>
+
+<div class="num" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; background: #FDFBF7; border: 1px solid rgba(31,27,22,.09); font-size: 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px; color: #5E554A"><span>Sous-total au prix normal</span><s>{{subOld}}</s></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; color: #C40000"><span>Réduction en ligne −10 %</span><span>− {{discount}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; color: #5E554A"><span>{{shipLabel}}</span><span>{{shipCost}}</span></div>
+<div style="height: 1px; background: rgba(31,27,22,.09); margin: 4px 0"></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 15px; font-weight: 500">Total à payer</span><span style="font-size: 22px; font-weight: 500">{{total}}</span></div>
+</div>
+<button type="button" class="btnp num" onClick="{{toCheckout}}" style="height: 48px; border-radius: 8px; border: none; background: #0000FD; color: #FFFFFF; font-family: inherit; font-weight: 500; font-size: 15px; cursor: pointer">Commander · {{total}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{stepCheckout}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{placeOrder}}" style="padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="o-name" style="font-size: 14px; font-weight: 500">Nom complet</label>
+<input id="o-name" type="text" autocomplete="name" value="{{oName}}" onChange="{{onOName}}" style="height: 44px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); padding: 0 12px; font-family: inherit; font-size: 15px; color: #1F1B16; background: #FDFBF7; width: 100%; box-sizing: border-box">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="o-phone" style="font-size: 14px; font-weight: 500">Téléphone de contact</label>
+<input id="o-phone" type="tel" autocomplete="tel" placeholder="0812345678" value="{{oPhone}}" onChange="{{onOPhone}}" style="height: 44px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); padding: 0 12px; font-family: inherit; font-size: 15px; color: #1F1B16; background: #FDFBF7; width: 100%; box-sizing: border-box">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span id="o-ship-lbl" style="font-size: 14px; font-weight: 500">Mode de réception</span>
+<div role="radiogroup" aria-labelledby="o-ship-lbl" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{shipOpts}}" as="s" hint-placeholder-count="2">
+<button type="button" role="radio" aria-checked="{{s.checked}}" onClick="{{s.pick}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px; border-radius: 10px; border: 1px solid {{s.bd}}; background: {{s.bg}}; box-shadow: {{s.sh}}; text-align: left; cursor: pointer; font-family: inherit; color: #1F1B16">
+<span style="font-size: 14px; font-weight: 500">{{s.label}}</span>
+<span class="num" style="font-size: 13px; color: #766C60">{{s.note}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{delivery}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="o-addr" style="font-size: 14px; font-weight: 500">Adresse de livraison</label>
+<textarea id="o-addr" rows="3" placeholder="Quartier, avenue, numéro, point de repère" value="{{oAddr}}" onChange="{{onOAddr}}" style="border-radius: 8px; border: 1px solid rgba(31,27,22,.16); padding: 12px; font-family: inherit; font-size: 15px; color: #1F1B16; background: #FDFBF7; resize: vertical; width: 100%; box-sizing: border-box"></textarea>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span id="o-pay-lbl" style="font-size: 14px; font-weight: 500">Payer avec</span>
+<div role="radiogroup" aria-labelledby="o-pay-lbl" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ops}}" as="o" hint-placeholder-count="4">
+<button type="button" role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; border: 1px solid {{o.bd}}; background: {{o.bg}}; box-shadow: {{o.sh}}; text-align: left; cursor: pointer; font-family: inherit; color: #1F1B16">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 6px; background: #EFE9DF; color: #5E554A; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 13px">{{o.initial}}</span>
+<span style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-size: 14px; font-weight: 500">{{o.name}}</span><span style="font-size: 12px; color: #766C60">{{o.net}}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="o-mm" style="font-size: 14px; font-weight: 500">Numéro Mobile Money</label>
+<input id="o-mm" type="tel" placeholder="Numéro qui recevra la demande de paiement" value="{{oMM}}" onChange="{{onOMM}}" style="height: 44px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); padding: 0 12px; font-family: inherit; font-size: 15px; color: #1F1B16; background: #FDFBF7; width: 100%; box-sizing: border-box">
+<button type="button" onClick="{{sameNumber}}" class="lnk" style="align-self: flex-start; border: none; background: none; padding: 4px 0; font-family: inherit; font-size: 13px; font-weight: 500; color: #0000FD; cursor: pointer">Utiliser mon numéro de contact</button>
+</div>
+<div class="num" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; background: #FDFBF7; border: 1px solid rgba(31,27,22,.09); font-size: 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px; color: #5E554A"><span>Sous-total au prix normal</span><s>{{subOld}}</s></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; color: #C40000"><span>Réduction en ligne −10 %</span><span>− {{discount}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; color: #5E554A"><span>{{shipLabel}}</span><span>{{shipCost}}</span></div>
+<div style="height: 1px; background: rgba(31,27,22,.09); margin: 4px 0"></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 15px; font-weight: 500">Total à payer</span><span style="font-size: 22px; font-weight: 500">{{total}}</span></div>
+</div>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="padding: 12px; border-radius: 8px; background: rgba(196,0,0,.06); border: 1px solid rgba(196,0,0,.24); color: #C40000; font-size: 14px">{{err}}</div>
+</sc-if>
+<button type="submit" class="btnp num" style="height: 48px; border-radius: 8px; border: none; background: #0000FD; color: #FFFFFF; font-family: inherit; font-weight: 500; font-size: 15px; cursor: pointer">Payer {{total}} par Mobile Money</button>
+<span style="font-size: 13px; line-height: 1.5; color: #766C60">Vous recevrez une demande de paiement sur votre téléphone. Rien n’est prélevé sans votre code PIN.</span>
+</form>
+</sc-if>
+
+<sc-if value="{{stepDone}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 32px 24px; display: flex; flex-direction: column; gap: 16px">
+<span style="width: 40px; height: 40px; border-radius: 8px; background: rgba(0,0,253,.06); color: #0000FD; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<h3 role="status" class="num" style="margin: 0; font-size: 20px; font-weight: 600">Commande {{orderRef}} enregistrée</h3>
+<p class="num" style="margin: 0; font-size: 15px; line-height: 1.6; color: #5E554A">Une demande de paiement de <span style="color: #1F1B16; font-weight: 500">{{orderTotal}}</span> va être envoyée au <span style="color: #1F1B16; font-weight: 500">{{orderMM}}</span> ({{orderOp}}). Confirmez-la avec votre code PIN pour valider la commande.</p>
+<div style="padding: 16px; border-radius: 12px; background: #FDFBF7; border: 1px solid rgba(31,27,22,.09); font-size: 14px; line-height: 1.6"><span style="font-weight: 500">{{orderShipTitle}}</span><br><span style="color: #5E554A">{{orderShipText}}</span></div>
+<p class="num" style="margin: 0; font-size: 14px; color: #5E554A">Économie réalisée grâce à la réduction en ligne : <span style="color: #C40000; font-weight: 500">{{orderSaved}}</span></p>
+<button type="button" class="btns" onClick="{{newOrder}}" style="align-self: flex-start; height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); background: transparent; color: #1F1B16; font-family: inherit; font-weight: 500; font-size: 15px; cursor: pointer">Continuer mes achats</button>
+</div>
+</sc-if>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{showFab}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="num" onClick="{{openCart}}" style="position: fixed; right: 24px; bottom: 24px; z-index: 50; display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-radius: 10px; border: none; background: #1F1B16; color: #F7F4EE; font-family: inherit; font-weight: 500; font-size: 14px; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.12)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+Panier · {{cartCount}} · {{total}}
+</button>
+</sc-if>
+
+<!-- ============ HERO ============ -->
+<section id="top" onMouseEnter="{{pause}}" onMouseLeave="{{resume}}" role="region" aria-roledescription="carrousel" aria-label="Réalisations à la une" style="position: relative; min-height: clamp(600px, calc(100vh - 110px), 820px); background: #141210; color: #FFFFFF; overflow: hidden; display: flex">
+<div aria-hidden="true" style="position: absolute; inset: 0">
+<sc-for list="{{slides}}" as="s" hint-placeholder-count="4">
+<img class="kb" src="{{s.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{s.op}}; visibility: {{s.vis}}; transform: {{s.tf}}">
+</sc-for>
+<div class="veil" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,18,16,.88) 0%, rgba(20,18,16,.6) 42%, rgba(20,18,16,.06) 80%)"></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20,18,16,.88) 0%, rgba(20,18,16,0) 44%)"></div>
+</div>
+<div class="{{heroPz}}" style="position: relative; z-index: 1; width: 100%; max-width: 1320px; margin: 0 auto; padding: 72px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 48px">
+<div class="enter" style="display: flex; flex-direction: column; gap: 20px; max-width: 940px">
+<span style="font-size: 14px; color: rgba(255,255,255,.78)">Secteur de Luilu · Lualaba</span>
+<h1 class="serif" aria-label="Les réalisations du secteur, localité par localité" style="margin: 0; font-size: clamp(42px, 5.4vw, 78px); line-height: 1.02; letter-spacing: -0.035em; color: #FFFFFF; max-width: 15ch"><sc-for list="{{heroWords}}" as="hw" hint-placeholder-count="7"><span class="w" aria-hidden="true" style="animation-delay: {{hw.dl}}">{{hw.t}}</span> </sc-for></h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,.84); max-width: 36rem">Écoles équipées, quartiers assainis, agriculture relancée. L’administration du Secteur de Luilu rend compte de ses actions aux habitants des quatre groupements.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 8px">
+<a class="btnp" href="#realisations" onClick="{{goReal}}" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 8px; background: #0000FD; color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 15px">Voir les réalisations <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+<a class="lnk" href="#multimedia" onClick="{{goMedia}}" style="display: inline-flex; align-items: center; gap: 8px; color: #FFFFFF; font-weight: 500; font-size: 15px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5v7l6-3.5z"></path></svg>
+Regarder les reportages</a>
+</div>
+</div>
+<div class="stack" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 64px">
+<div class="hide-md" style="display: grid; min-width: 0; flex: 1; max-width: 600px">
+<sc-for list="{{slides}}" as="s" hint-placeholder-count="4">
+<div class="xf {{s.on}}" aria-hidden="{{s.hidden}}" style="grid-area: 1 / 1; display: flex; flex-direction: column; gap: 8px; opacity: {{s.op}}; visibility: {{s.vis}}">
+<span class="num meta" style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,.78)"><span style="width: 6px; height: 6px; background: #8C8CFF; flex: none"></span><span style="color: #FFFFFF; font-weight: 500">{{s.place}}</span> · {{s.date}} · {{s.cat}}</span>
+<a href="{{s.url}}" tabindex="{{s.tab}}" aria-label="{{s.title}}" class="lnk serif" style="font-size: 22px; line-height: 1.3; color: #FFFFFF"><sc-for list="{{s.words}}" as="wd" hint-placeholder-count="8"><span class="wd" aria-hidden="true"><sc-for list="{{wd.l}}" as="lt" hint-placeholder-count="6"><span class="lt" style="animation-delay: {{lt.dl}}">{{lt.c}}</span></sc-for></span> </sc-for></a>
+</div>
+</sc-for>
+</div>
+<div role="tablist" aria-label="Choisir une réalisation à la une" style="flex: 1; max-width: 560px; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{slides}}" as="s" hint-placeholder-count="4">
+<button type="button" role="tab" class="slt" aria-selected="{{s.sel}}" aria-label="{{s.lbl}}" onClick="{{s.go}}" style="display: flex; flex-direction: column; gap: 8px; padding: 8px 0 0; border: none; background: none; text-align: left; cursor: pointer; font-family: inherit; color: {{s.fg}}; min-width: 0">
+<span style="display: block; height: 2px; background: rgba(255,255,255,.24); overflow: hidden"><span class="{{s.fill}}" style="display: block; height: 2px; background: #FFFFFF; transform-origin: 0 50%; transform: scaleX({{s.fx}})"></span></span>
+<span class="num" style="font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.n}} · {{s.place}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ ACCÈS RAPIDES ============ -->
+<nav aria-label="Accès rapides" style="background: #141210; color: #FFFFFF; border-top: 1px solid rgba(239,233,222,.1)">
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr))">
+<a class="ql" href="#appels" onClick="{{goAppels}}" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 24px 24px 0; text-decoration: none; color: #FFFFFF">
+<span style="display: flex; flex-direction: column; gap: 4px"><span class="num" style="font-size: 13px; color: #AAA398">Marchés publics · 6 avis</span><span style="font-size: 17px; font-weight: 500">Appels d’offres</span></span><span class="carr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a>
+<a class="ql" href="#boutique" onClick="{{goShop}}" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px; box-shadow: inset 1px 0 0 rgba(239,233,222,.1); text-decoration: none; color: #FFFFFF">
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #AAA398">Boutique en ligne · Mobile Money</span><span style="font-size: 17px; font-weight: 500"><span style="color: #FF8A80">−10 %</span> sur vos achats</span></span><span class="carr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a>
+<a class="ql" href="#multimedia" onClick="{{goMedia}}" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px; box-shadow: inset 1px 0 0 rgba(239,233,222,.1); text-decoration: none; color: #FFFFFF">
+<span style="display: flex; flex-direction: column; gap: 4px"><span class="num" style="font-size: 13px; color: #AAA398">Multimédia · 7 vidéos</span><span style="font-size: 17px; font-weight: 500">Reportages sur le terrain</span></span><span class="carr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+</nav>
+
+<!-- ============ BANDEAU LOCALITÉS ============ -->
+<section id="bref" aria-label="Le secteur en bref" style="border-top: 1px solid rgba(31,27,22,.09); border-bottom: 1px solid rgba(31,27,22,.09)">
+<div class="stack rv {{rv.bref}}" style="max-width: 1320px; margin: 0 auto; padding: 32px 24px; display: flex; flex-direction: column; align-items: stretch; gap: 24px">
+<dl class="num facts st" style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px 40px">
+<sc-for list="{{facts}}" as="f" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 13px; color: #766C60">{{f.label}}</dt><dd class="serif" style="margin: 0; font-size: 36px; line-height: 1.1; white-space: nowrap">{{f.v}}<span style="font-family: 'Inter', system-ui, sans-serif; font-size: 15px; color: #5E554A; margin-left: 4px">{{f.u}}</span></dd></div>
+</sc-for>
+</dl>
+<p class="st d2" style="margin: 0; padding-top: 16px; border-top: 1px solid rgba(31,27,22,.09); font-size: 14px; line-height: 1.7; color: #5E554A"><span style="color: #1F1B16; font-weight: 500">Localités citées dans les réalisations</span> · {{placesLine}}</p>
+</div>
+</section>
+
+<!-- ============ RÉALISATIONS ============ -->
+<section id="realisations" style="scroll-margin-top: 72px">
+<div class="rv {{rv.realisations}}" style="max-width: 1320px; margin: 0 auto; padding: 96px 24px">
+<div class="stack st" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+<h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.01em">Journal des réalisations</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5E554A">Chaque action menée sur le terrain, datée et rattachée à sa localité.</p>
+</div>
+<a href="https://secteurdeluilu.cd/news/" style="display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 500; font-size: 15px; white-space: nowrap">Toutes les actualités <span class="carr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+<div role="group" aria-label="Filtrer par domaine" data-group="cats" class="hscroll st d1" style="position: relative; display: flex; gap: 24px; overflow-x: auto; border-bottom: 1px solid rgba(31,27,22,.09); margin-bottom: 8px">
+<span aria-hidden="true" class="ind" style="position: absolute; left: 0; bottom: 0; width: 100px; height: 2px; background: #0000FD; transform-origin: 0 50%; transform: {{ind.cats}}; opacity: {{ind.catsOp}}"></span>
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="7">
+<button type="button" class="tab" data-on="{{c.pressed}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="flex: none; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0; border: none; background: none; color: {{c.fg}}; box-shadow: {{c.sh}}; font-family: inherit; font-weight: 500; font-size: 14px; cursor: pointer; white-space: nowrap">{{c.label}}<span class="num" style="font-weight: 400; color: #766C60">{{c.count}}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{hasQ}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px 0; font-size: 15px">
+<span class="num">{{resultCount}} résultat(s) pour « {{q}} »</span>
+<button type="button" onClick="{{clearQ}}" class="lnk" style="border: none; background: none; padding: 0; font-family: inherit; font-weight: 500; font-size: 14px; color: #0000FD; cursor: pointer">Effacer la recherche</button>
+</div>
+</sc-if>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 48px 0; font-size: 15px; color: #5E554A">Aucune réalisation ne correspond. Essayez un autre mot ou un autre domaine.</p>
+</sc-if>
+<div class="mosaic" style="display: grid; grid-template-columns: {{mosaicCols}}; grid-auto-rows: 272px; gap: 16px; padding-top: 24px">
+<sc-for list="{{mosaic}}" as="a" hint-placeholder-count="5">
+<a class="card-h st" href="{{a.url}}" style="transition-delay: {{a.dl}}; grid-column: {{a.gc}}; grid-row: {{a.gr}}; position: relative; display: block; border-radius: 12px; overflow: hidden; background: #2A2622; color: #FFFFFF; text-decoration: none">
+<img class="img-h" src="{{a.img}}" alt="{{a.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{a.pos}}">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20,18,16,.9) 0%, rgba(20,18,16,.45) 42%, rgba(20,18,16,0) 72%)"></span>
+<span style="position: absolute; left: 0; right: 0; bottom: 0; padding: {{a.pad}}; display: flex; flex-direction: column; gap: 8px">
+<span class="num" style="display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: 13px; color: rgba(255,255,255,.8)"><span style="width: 6px; height: 6px; background: #8C8CFF; flex: none"></span><span style="color: #FFFFFF; font-weight: 500">{{a.place}}</span><span>· {{a.date}} · {{a.cat}}</span></span>
+<span class="serif ttl-h" style="font-size: {{a.fs}}; line-height: 1.2">{{a.title}}</span>
+<sc-if value="{{a.big}}" hint-placeholder-val="{{ false }}"><span class="hide-md" style="font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.8); max-width: 560px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{a.excerpt}}</span></sc-if>
+</span>
+</a>
+</sc-for>
+</div>
+<sc-if value="{{hasRest}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 24px 32px; margin-top: 32px; padding-top: 32px; border-top: 1px solid rgba(31,27,22,.09)">
+<sc-for list="{{rest}}" as="a" hint-placeholder-count="4">
+<a class="card-h st" href="{{a.url}}" style="transition-delay: {{a.dl}}; display: flex; gap: 16px; align-items: center; text-decoration: none; color: #1F1B16">
+<span style="flex: none; width: 72px; height: 72px; border-radius: 36px; overflow: hidden; background: #EFE9DF"><img class="img-h" src="{{a.img}}" alt="{{a.alt}}" style="width: 100%; height: 100%; object-fit: cover; object-position: {{a.pos}}; display: block"></span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span class="num" style="font-size: 12px; color: #5E554A"><span style="color: #1F1B16; font-weight: 500">{{a.place}}</span> · {{a.date}}</span>
+<span class="ttl-h" style="font-size: 15px; font-weight: 500; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden">{{a.title}}</span>
+</span>
+</a>
+</sc-for>
+</div>
+</sc-if>
+<div style="display: flex; justify-content: flex-start; padding-top: 32px">
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="btns num" onClick="{{loadMore}}" style="height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); background: transparent; color: #1F1B16; font-family: inherit; font-weight: 500; font-size: 15px; cursor: pointer">Afficher {{moreCount}} réalisations de plus</button>
+</sc-if>
+<sc-if value="{{noMore}}" hint-placeholder-val="{{ false }}">
+<a class="btns" href="https://secteurdeluilu.cd/news/page/2/" style="display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); color: #1F1B16; text-decoration: none; font-weight: 500; font-size: 15px">Parcourir les archives</a>
+</sc-if>
+</div>
+</div>
+</section>
+
+<!-- ============ BANDE RENTRÉE ============ -->
+<section id="rentree" class="rv {{rv.rentree}}" aria-label="Rentrée scolaire 2026-2027" style="position: relative; min-height: 560px; display: flex; align-items: center; background: #141210; color: #FFFFFF; overflow: hidden">
+<img class="bandimg" src="/_blob/3620b8c725326a1de8e60d6ca0672008" alt="Élèves rassemblés devant une école à Mpwene" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<span class="veil" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,18,16,.9) 0%, rgba(20,18,16,.62) 45%, rgba(20,18,16,.1) 85%)"></span>
+<div style="position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box">
+<div class="st" style="max-width: 560px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 14px; color: rgba(255,255,255,.78)">Éducation · Rentrée 2026-2027</span>
+<h2 class="serif" style="margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.05; color: #FFFFFF">Des kits scolaires, village par village</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.84)">De Mwanfwe à Mpwene, de Disombo à Kawama et Mwanza-Mpango, la cheffe de secteur équipe les écoliers pour que chaque enfant soit sur le banc de l’école à la rentrée.</p>
+<a href="#realisations" onClick="{{goEdu}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; margin-top: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 15px">Voir les 5 réalisations en éducation <span class="carr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+</div>
+</section>
+
+<!-- ============ AXES D'ACTION ============ -->
+<section id="axes" style="scroll-margin-top: 72px; background: #FDFBF7; border-top: 1px solid rgba(31,27,22,.09); border-bottom: 1px solid rgba(31,27,22,.09)">
+<div class="rv {{rv.axes}}" style="max-width: 1320px; margin: 0 auto; padding: 96px 24px">
+<h2 class="serif st" style="margin: 0 0 32px; font-weight: 400; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.01em">Les axes d’action</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px 24px">
+<sc-for list="{{axes}}" as="x" hint-placeholder-count="4">
+<a class="card-h st" href="#realisations" onClick="{{x.pick}}" style="transition-delay: {{x.dl}}; display: flex; flex-direction: column; gap: 16px; text-decoration: none; color: #1F1B16">
+<span style="display: block; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #EFE9DF">
+<img class="img-h" src="{{x.img}}" alt="{{x.alt}}" style="width: 100%; height: 100%; object-fit: cover; object-position: {{x.pos}}; display: block">
+</span>
+<span style="display: flex; flex-direction: column; gap: 8px">
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<span class="serif ttl-h" style="font-size: 24px; line-height: 1.2">{{x.title}}</span>
+<span class="num" style="font-size: 13px; color: #766C60; white-space: nowrap">{{x.count}} {{x.unit}}</span>
+</span>
+<span style="font-size: 15px; line-height: 1.55; color: #5E554A">{{x.text}}</span>
+</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- ============ BOUTIQUE ============ -->
+<section id="boutique" style="scroll-margin-top: 72px">
+<div class="rv {{rv.boutique}}" style="max-width: 1320px; margin: 0 auto; padding: 96px 24px">
+<div class="stack st" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+<h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.01em">Les produits du secteur, payés par Mobile Money</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5E554A">Commandez en ligne, retirez gratuitement au siège ou faites-vous livrer. <span style="color: #C40000; font-weight: 500">−10 %</span> sur tous les achats faits sur le site.</p>
+</div>
+<button type="button" class="btns num" onClick="{{openCart}}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); background: transparent; color: #1F1B16; font-family: inherit; font-weight: 500; font-size: 15px; cursor: pointer; white-space: nowrap">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+Panier · {{cartCount}}</button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="3">
+<article class="st" style="transition-delay: {{p.dl}}; display: flex; flex-direction: column; background: #FDFBF7; border-radius: 16px; padding: 8px; border: 1px solid rgba(31,27,22,.09)">
+<div class="card-h" style="height: 240px; border-radius: 8px; overflow: hidden; background: #EFE9DF">
+<sc-if value="{{p.hasImg}}" hint-placeholder-val="{{ false }}">
+<img class="img-h" src="{{p.img}}" alt="{{p.alt}}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</sc-if>
+</div>
+<div style="padding: 16px 12px 12px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: #766C60">{{p.unit}}</span>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600">{{p.name}}</h3>
+</div>
+<p style="margin: 0; flex: 1; font-size: 14px; line-height: 1.55; color: #5E554A">{{p.desc}}</p>
+<div class="num" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px">
+<span style="font-size: 26px; font-weight: 500; color: #1F1B16">{{p.priceNew}}</span>
+<span style="font-size: 14px; color: #766C60">/ {{p.per}}</span>
+<s aria-label="{{p.oldLabel}}" style="font-size: 14px; color: #766C60">{{p.priceOld}}</s>
+</div>
+<div style="padding-top: 8px; display: flex; align-items: center; gap: 8px">
+<div style="display: flex; align-items: center; border: 1px solid rgba(31,27,22,.16); border-radius: 8px; height: 44px; flex: none">
+<button type="button" class="ibtn" aria-label="{{p.decLabel}}" onClick="{{p.dec}}" style="width: 40px; height: 42px; border: none; border-radius: 7px 0 0 7px; background: transparent; font-size: 18px; cursor: pointer; color: #1F1B16">−</button>
+<span aria-live="polite" class="num" style="min-width: 28px; text-align: center; font-size: 15px">{{p.pick}}</span>
+<button type="button" class="ibtn" aria-label="{{p.incLabel}}" onClick="{{p.inc}}" style="width: 40px; height: 42px; border: none; border-radius: 0 7px 7px 0; background: transparent; font-size: 18px; cursor: pointer; color: #1F1B16">+</button>
+</div>
+<button type="button" class="btnp" onClick="{{p.add}}" style="flex: 1; height: 44px; border-radius: 8px; border: none; background: {{p.btnBg}}; color: #FFFFFF; font-family: inherit; font-weight: 500; font-size: 15px; cursor: pointer">{{p.btnLabel}}</button>
+</div>
+<sc-if value="{{p.inCart}}" hint-placeholder-val="{{ false }}">
+<span class="num" style="font-size: 13px; color: #766C60">Dans votre panier : {{p.qty}} · {{p.lineNew}}</span>
+</sc-if>
+</div>
+</article>
+</sc-for>
+</div>
+
+<div class="st d2" style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px 32px; padding-top: 24px; border-top: 1px solid rgba(31,27,22,.09)">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#766C60" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Paiement Mobile Money</span><span style="font-size: 14px; color: #5E554A">{{opsLine}}</span></span>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#766C60" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7z"></path><circle cx="7" cy="18" r="1.8"></circle><circle cx="17" cy="18" r="1.8"></circle></svg>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Livraison à domicile, facultative</span><span class="num" style="font-size: 14px; color: #5E554A">{{deliveryFee}}, à choisir en commandant</span></span>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#766C60" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.4"></circle></svg>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Retrait gratuit</span><span style="font-size: 14px; color: #5E554A">03, av. Mwimbi, Q/ Kasania, Lualaba Mupanja</span></span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ MULTIMÉDIA ============ -->
+<section id="multimedia" style="scroll-margin-top: 72px; background: #1C1A17; color: #EFE9DE">
+<div class="rv {{rv.multimedia}}" style="max-width: 1320px; margin: 0 auto; padding: 96px 24px">
+<div class="stack st" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+<h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.01em">Reportages vidéo</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #AAA398">De la vaccination des enfants à la farine de maïs produite à Lengé, les actions du secteur filmées sur place.</p>
+</div>
+<a href="{{chaine}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: #EFE9DE; font-weight: 500; font-size: 15px; white-space: nowrap">Toutes les vidéos <span class="carr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+<div class="stack" style="display: flex; gap: 32px; align-items: flex-start">
+<div class="st" style="flex: 1.5 1 0; min-width: 0; width: 100%; display: grid">
+<sc-for list="{{feats}}" as="f" hint-placeholder-count="7">
+<a class="xf card-h {{f.on}}" href="{{f.url}}" target="_blank" rel="noopener" aria-hidden="{{f.hidden}}" tabindex="{{f.tab}}" aria-label="{{f.title}} (s’ouvre sur YouTube)" style="grid-area: 1 / 1; display: flex; flex-direction: column; gap: 16px; text-decoration: none; color: #EFE9DE; opacity: {{f.op}}; visibility: {{f.vis}}">
+<span style="position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: #2A2622">
+<img class="kb" src="{{f.img}}" alt="{{f.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{f.pos}}; transform: {{f.tf}}">
+<span style="position: absolute; left: 24px; bottom: 24px; width: 56px; height: 56px; border-radius: 28px; background: #F7F4EE; color: #1F1B16; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+</span>
+</span>
+<span style="display: flex; flex-direction: column; gap: 8px">
+<span class="num meta" style="font-size: 13px; color: #AAA398">{{f.date}}</span>
+<span class="serif" style="font-size: 24px; line-height: 1.3"><sc-for list="{{f.words}}" as="wd" hint-placeholder-count="8"><span class="wd" aria-hidden="true"><sc-for list="{{wd.l}}" as="lt" hint-placeholder-count="6"><span class="lt" style="animation-delay: {{lt.dl}}">{{lt.c}}</span></sc-for></span> </sc-for></span>
+<sc-if value="{{f.resume}}" hint-placeholder-val="{{ false }}"><span class="meta" style="font-size: 15px; line-height: 1.6; color: #AAA398; max-width: 620px">{{f.resume}}</span></sc-if>
+</span>
+</a>
+</sc-for>
+</div>
+<div class="st d1" style="flex: 1 1 0; min-width: 0; width: 100%; display: flex; flex-direction: column">
+<sc-for list="{{vids}}" as="v" hint-placeholder-count="7">
+<button type="button" class="vrow" onClick="{{v.pick}}" aria-pressed="{{v.pressed}}" style="display: flex; align-items: center; gap: 16px; width: 100%; padding: 8px; border-radius: 10px; border: none; background: {{v.bg}}; box-shadow: {{v.sh}}; color: #EFE9DE; text-align: left; cursor: pointer; font-family: inherit">
+<span style="flex: none; width: 96px; height: 64px; border-radius: 6px; overflow: hidden; background: #2A2622">
+<img src="{{v.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block; opacity: {{v.io}}">
+</span>
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span class="num" style="font-size: 12px; color: #AAA398">{{v.date}}</span>
+<span style="font-size: 14px; line-height: 1.4; color: {{v.fg}}; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{v.title}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ ANNONCES ============ -->
+<section id="annonces" style="scroll-margin-top: 72px">
+<div class="stack rv {{rv.annonces}}" style="max-width: 1320px; margin: 0 auto; padding: 96px 24px; display: flex; gap: 48px; align-items: flex-start">
+<div class="st" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; max-width: 400px">
+<h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.01em">Annonces</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5E554A">Communiqués officiels de l’administration du secteur.</p>
+<a href="https://secteurdeluilu.cd/annonces/" style="display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 500; font-size: 15px; padding-top: 8px">Toutes les annonces <span class="carr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+<div style="flex: 2 1 0; min-width: 0; width: 100%; border-top: 1px solid rgba(31,27,22,.09)">
+<sc-for list="{{annonces}}" as="n" hint-placeholder-count="5">
+<a class="card-h arow st" href="{{n.url}}" style="transition-delay: {{n.dl}}; display: grid; grid-template-columns: 112px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid rgba(31,27,22,.09); text-decoration: none; color: #1F1B16">
+<span class="num" style="font-size: 14px; color: #5E554A; padding-top: 4px">{{n.date}}</span>
+<span style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<span style="font-size: 13px; color: #766C60">{{n.tag}}</span>
+<span class="serif ttl-h" style="font-size: 21px; line-height: 1.3">{{n.title}}</span>
+<span style="font-size: 14px; line-height: 1.55; color: #5E554A">{{n.text}}</span>
+</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- ============ APPELS D'OFFRES ============ -->
+<section id="appels" style="scroll-margin-top: 72px; background: #FDFBF7; border-top: 1px solid rgba(31,27,22,.09); border-bottom: 1px solid rgba(31,27,22,.09)">
+<div class="rv {{rv.appels}}" style="max-width: 1320px; margin: 0 auto; padding: 96px 24px">
+<div class="stack st" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px">
+<span style="font-size: 14px; color: #5E554A">Marchés publics · CGPMP</span>
+<h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.01em">Appels d’offres</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5E554A">La Cellule de Gestion des Projets et des Marchés Publics du secteur invite les candidats éligibles à soumettre leurs offres.</p>
+</div>
+<span class="num" style="font-size: 14px; color: #766C60; white-space: nowrap">{{aoCount}}</span>
+</div>
+<div role="group" aria-label="Filtrer les appels d’offres" data-group="ao" class="hscroll st d1" style="position: relative; display: flex; gap: 24px; overflow-x: auto; border-bottom: 1px solid rgba(31,27,22,.09)">
+<span aria-hidden="true" class="ind" style="position: absolute; left: 0; bottom: 0; width: 100px; height: 2px; background: #0000FD; transform-origin: 0 50%; transform: {{ind.ao}}; opacity: {{ind.aoOp}}"></span>
+<sc-for list="{{aoTypes}}" as="t" hint-placeholder-count="4">
+<button type="button" class="tab" data-on="{{t.pressed}}" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="flex: none; height: 44px; padding: 0; border: none; background: none; color: {{t.fg}}; box-shadow: {{t.sh}}; font-family: inherit; font-weight: 500; font-size: 14px; cursor: pointer; white-space: nowrap">{{t.label}}</button>
+</sc-for>
+</div>
+<div class="aohead st d1" style="display: grid; grid-template-columns: 220px 1fr 120px 120px; gap: 24px; padding: 12px 0; border-bottom: 1px solid rgba(31,27,22,.09); font-size: 13px; color: #766C60">
+<span>Référence</span><span>Objet</span><span>Nature</span><span>Publié le</span>
+</div>
+<sc-for list="{{aos}}" as="o" hint-placeholder-count="6">
+<a class="card-h aorow st" href="{{o.url}}" target="{{o.target}}" rel="noopener" style="transition-delay: {{o.dl}}; display: grid; grid-template-columns: 220px 1fr 120px 120px; gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid rgba(31,27,22,.09); text-decoration: none; color: #1F1B16">
+<span class="num" style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #0000FD"><span style="width: 6px; height: 6px; background: #0000FD; flex: none"></span>{{o.ref}}</span>
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span class="ttl-h" style="font-size: 16px; font-weight: 500; line-height: 1.4">{{o.title}}</span>
+<span style="font-size: 14px; line-height: 1.55; color: #5E554A">{{o.text}}</span>
+<sc-if value="{{o.deadline}}" hint-placeholder-val="{{ false }}"><span class="num" style="font-size: 13px; font-weight: 500; color: {{o.dlColor}}">{{o.deadline}}</span></sc-if>
+</span>
+<span style="font-size: 14px; color: #5E554A">{{o.typeLabel}}</span>
+<span class="num" style="font-size: 14px; color: #5E554A">{{o.pub}}</span>
+</a>
+</sc-for>
+<ol class="st d2" style="margin: 48px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px 32px">
+<li style="display: flex; gap: 16px; align-items: baseline"><span class="num serif" style="font-size: 28px; color: #766C60">1</span><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 500">Retirer le dossier</span><span style="font-size: 14px; line-height: 1.55; color: #5E554A">Auprès du secrétariat permanent de la CGPMP</span></span></li>
+<li style="display: flex; gap: 16px; align-items: baseline"><span class="num serif" style="font-size: 28px; color: #766C60">2</span><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 500">Préparer l’offre</span><span style="font-size: 14px; line-height: 1.55; color: #5E554A">Conformément aux spécifications techniques de l’avis</span></span></li>
+<li style="display: flex; gap: 16px; align-items: baseline"><span class="num serif" style="font-size: 28px; color: #766C60">3</span><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 500">Déposer sous pli fermé</span><span style="font-size: 14px; line-height: 1.55; color: #5E554A">N° 03, av. Mwimbi, Q/ Kasania</span></span></li>
+</ol>
+</div>
+</section>
+
+<!-- ============ PHOTO DU SECTEUR ============ -->
+<section id="photo" style="scroll-margin-top: 72px; background: #141210; color: #EFE9DE">
+<div class="stack rv {{rv.photo}}" style="max-width: 1320px; margin: 0 auto; padding: 96px 24px; display: flex; gap: 48px; align-items: center">
+<div class="st" style="flex: 1 1 0; min-width: 0; max-width: 420px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 14px; color: #AAA398">Photo du secteur</span>
+<h2 class="serif" style="margin: 0; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; color: #FFFFFF">Golf Plateau, la brigade d’assainissement à l’œuvre</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #AAA398">Un agent de la brigade arrose un espace vert du quartier Golf Plateau. La cheffe de secteur y a déployé la brigade le 26 août 2026 pour faire de l’entité une juridiction saine et durable.</p>
+<a href="https://secteurdeluilu.cd/news/au-quartier-golf-plateau-betty-kyando-lance-lassaut-contre-linsalubrite/" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; margin-top: 8px; color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 15px">Lire le reportage <span class="carr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+<figure class="st d1 card-h" style="flex: 1.6 1 0; min-width: 0; width: 100%; margin: 0; display: flex; flex-direction: column; gap: 12px">
+<span style="display: block; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #2A2622">
+<img class="img-h" src="/_blob/b0a6f53ead2c85f11e463e0261f874f0" alt="Agent de la brigade d’assainissement arrosant un espace vert au quartier Golf Plateau" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</span>
+<figcaption class="num" style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #AAA398"><span style="width: 6px; height: 6px; background: #8C8CFF; flex: none"></span><span style="color: #EFE9DE; font-weight: 500">Golf Plateau</span> · 26.08.2026</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- ============ DÉCOUVRIR LUILU ============ -->
+<section id="decouvrir" style="scroll-margin-top: 72px">
+<div class="rv {{rv.decouvrir}}" style="max-width: 1320px; margin: 0 auto; padding: 96px 24px">
+<div class="stack st" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px">
+<h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.01em">Découvrir Luilu</h2>
+<a href="https://secteurdeluilu.cd/sites-touristiques-et-decouverte" style="display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 500; font-size: 15px; white-space: nowrap">Sites touristiques <span class="carr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+<div role="tablist" aria-label="Potentialités du secteur" data-group="tabs" class="hscroll st d1" style="position: relative; display: flex; gap: 24px; overflow-x: auto; border-bottom: 1px solid rgba(31,27,22,.09); margin-bottom: 40px">
+<span aria-hidden="true" class="ind" style="position: absolute; left: 0; bottom: 0; width: 100px; height: 2px; background: #0000FD; transform-origin: 0 50%; transform: {{ind.tabs}}; opacity: {{ind.tabsOp}}"></span>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<button type="button" role="tab" class="tab" data-on="{{t.pressed}}" aria-selected="{{t.pressed}}" onClick="{{t.pick}}" style="flex: none; height: 44px; padding: 0; border: none; background: none; color: {{t.fg}}; box-shadow: {{t.sh}}; font-family: inherit; font-weight: 500; font-size: 14px; cursor: pointer; white-space: nowrap">{{t.label}}</button>
+</sc-for>
+</div>
+<div class="st d2" style="display: grid">
+<sc-for list="{{panels}}" as="p" hint-placeholder-count="5">
+<div role="tabpanel" class="xf stack {{p.on}}" aria-hidden="{{p.hidden}}" style="grid-area: 1 / 1; display: flex; gap: 48px; align-items: flex-start; opacity: {{p.op}}; visibility: {{p.vis}}">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; max-width: 480px">
+<span class="meta" style="font-size: 14px; color: #5E554A">{{p.kicker}}</span>
+<h3 class="serif" aria-label="{{p.title}}" style="margin: 0; font-weight: 400; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15"><sc-for list="{{p.words}}" as="wd" hint-placeholder-count="8"><span class="wd" aria-hidden="true"><sc-for list="{{wd.l}}" as="lt" hint-placeholder-count="6"><span class="lt" style="animation-delay: {{lt.dl}}">{{lt.c}}</span></sc-for></span> </sc-for></h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #5E554A">{{p.text}}</p>
+<ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid rgba(31,27,22,.09)">
+<sc-for list="{{p.chips}}" as="ch" hint-placeholder-count="4">
+<li style="padding: 8px 0; border-bottom: 1px solid rgba(31,27,22,.09); font-size: 14px">{{ch.t}}</li>
+</sc-for>
+</ul>
+</div>
+<div style="flex: 1.3 1 0; min-width: 0; width: 100%; display: flex; flex-direction: column; gap: 12px">
+<div style="position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: #EFE9DF">
+<sc-for list="{{p.imgs}}" as="im" hint-placeholder-count="3">
+<img class="kb" src="{{im.src}}" alt="{{im.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{im.pos}}; opacity: {{im.op}}; visibility: {{im.vis}}; transform: {{im.tf}}">
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-size: 13px; color: #5E554A">{{p.caption}}</span>
+<sc-if value="{{p.multi}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 8px">
+<sc-for list="{{p.imgs}}" as="im" hint-placeholder-count="3">
+<button type="button" onClick="{{im.pick}}" aria-label="{{im.label}}" aria-pressed="{{im.pressed}}" tabindex="{{p.tab}}" style="width: 56px; height: 40px; padding: 0; border-radius: 6px; overflow: hidden; border: none; box-shadow: {{im.sh}}; background: #EFE9DF; cursor: pointer; opacity: {{im.to}}">
+<img src="{{im.src}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- ============ HISTOIRE ============ -->
+<section id="histoire" style="scroll-margin-top: 72px; background: #FDFBF7; border-top: 1px solid rgba(31,27,22,.09); border-bottom: 1px solid rgba(31,27,22,.09)">
+<div class="rv {{rv.histoire}}" style="max-width: 1320px; margin: 0 auto; padding: 96px 24px">
+<div class="stack st" style="display: flex; gap: 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px">
+<span style="font-size: 14px; color: #5E554A">À propos</span>
+<h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.01em">Plus de 80 ans au service de la population</h2>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<img src="/_blob/d8fe3bad72e2dea5241bcea2ebae5e46" alt="" style="width: 40px; height: 40px">
+<span style="display: flex; flex-direction: column; line-height: 1.3">
+<span style="font-size: 13px; color: #766C60">Cheffe de secteur</span>
+<span style="font-size: 15px; font-weight: 500">Betty Kyando Katoke</span>
+</span>
+</div>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 32px 24px">
+<sc-for list="{{timeline}}" as="m" hint-placeholder-count="5">
+<li style="display: flex; flex-direction: column; gap: 12px">
+<span class="draw" style="display: block; height: 1px; background: {{m.bt}}; transition-delay: {{m.dl}}; margin-bottom: 4px"></span>
+<span class="num serif st" style="transition-delay: {{m.dl}}; font-size: 40px; line-height: 1; color: {{m.yc}}">{{m.year}}</span>
+<p class="st" style="transition-delay: {{m.dl2}}; margin: 0; font-size: 15px; line-height: 1.55">{{m.text}}</p>
+<p class="st" style="transition-delay: {{m.dl2}}; margin: 0; font-size: 14px; line-height: 1.55; color: #5E554A">{{m.more}}</p>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" style="scroll-margin-top: 72px">
+<div class="stack rv {{rv.contact}}" style="max-width: 1320px; margin: 0 auto; padding: 96px 24px; display: flex; gap: 48px; align-items: flex-start">
+<div class="st" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; max-width: 440px">
+<h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.01em">Écrire à l’administration</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5E554A">Une question, une doléance ou une proposition : le secrétariat du secteur vous répond.</p>
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 8px; font-size: 15px">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#766C60" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.4"></circle></svg>
+<span>03, avenue Mwimbi, quartier Kasania, village Lualaba Mupanja</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#766C60" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6"></path></svg>
+<a href="mailto:info@secteurdeluilu.cd" class="lnk" style="font-weight: 500">info@secteurdeluilu.cd</a>
+</div>
+</div>
+</div>
+<div class="st d1" style="flex: 1.3 1 0; min-width: 0; width: 100%; box-sizing: border-box; background: #FDFBF7; border: 1px solid rgba(31,27,22,.09); border-radius: 16px; padding: clamp(24px, 3vw, 40px)">
+<sc-if value="{{cNotSent}}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{cSubmit}}" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="c-nom" style="font-size: 14px; font-weight: 500">Prénom et nom</label>
+<input id="c-nom" type="text" required="" value="{{cName}}" onChange="{{onCName}}" style="height: 44px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); padding: 0 12px; font-family: inherit; font-size: 15px; color: #1F1B16; background: #F7F4EE">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="c-mail" style="font-size: 14px; font-weight: 500">E-mail</label>
+<input id="c-mail" type="email" required="" value="{{cMail}}" onChange="{{onCMail}}" style="height: 44px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); padding: 0 12px; font-family: inherit; font-size: 15px; color: #1F1B16; background: #F7F4EE">
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="c-msg" style="font-size: 14px; font-weight: 500">Message</label>
+<textarea id="c-msg" required="" rows="6" value="{{cMsg}}" onChange="{{onCMsg}}" style="border-radius: 8px; border: 1px solid rgba(31,27,22,.16); padding: 12px; font-family: inherit; font-size: 15px; color: #1F1B16; background: #F7F4EE; resize: vertical"></textarea>
+</div>
+<button type="submit" class="btnp" style="align-self: flex-start; height: 48px; padding: 0 24px; border-radius: 8px; border: none; background: #0000FD; color: #FFFFFF; font-family: inherit; font-weight: 500; font-size: 15px; cursor: pointer">Envoyer le message</button>
+</form>
+</sc-if>
+<sc-if value="{{cSent}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="min-height: 280px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px">
+<span style="width: 40px; height: 40px; border-radius: 8px; background: rgba(0,0,253,.06); color: #0000FD; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<h3 style="margin: 0; font-size: 20px; font-weight: 600">Message transmis</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5E554A">Merci, {{cName}}. Votre message a été transmis au secrétariat du secteur.</p>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<!-- ============ PIED DE PAGE ============ -->
+<footer style="background: #141210; color: #EFE9DE">
+<div style="max-width: 1320px; margin: 0 auto; padding: 64px 24px 32px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(239,233,222,.1)">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<img src="/_blob/d8fe3bad72e2dea5241bcea2ebae5e46" alt="Logo du Secteur de Luilu" style="width: 44px; height: 44px; background: #FFFFFF; border-radius: 22px; padding: 2px">
+<span style="font-size: 17px; font-weight: 600">Secteur de Luilu</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #AAA398">Entité administrative du territoire de Mutshatsha, riche en histoire, en culture et en ressources minérales, au cœur de la province du Lualaba.</p>
+</div>
+<nav aria-label="Pied de page" style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<span style="font-size: 13px; color: #8A847A; margin-bottom: 4px">Sommaire</span>
+<sc-for list="{{navFoot}}" as="l" hint-placeholder-count="8">
+<a href="{{l.href}}" onClick="{{l.go}}" class="lnk" style="color: #EFE9DE">{{l.label}}</a>
+</sc-for>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; color: #8A847A">Lettre d’information</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #AAA398">Chaque nouvelle réalisation, par e-mail.</p>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{onSubmit}}" style="display: flex; flex-direction: column; gap: 8px">
+<label for="nl-email" style="font-size: 13px; font-weight: 500">Adresse e-mail</label>
+<div style="display: flex; gap: 8px">
+<input id="nl-email" type="email" required="" placeholder="vous@exemple.cd" value="{{email}}" onChange="{{onEmail}}" style="flex: 1 1 120px; min-width: 0; height: 44px; border: 1px solid rgba(239,233,222,.22); border-radius: 8px; background: #1C1A17; padding: 0 12px; font-family: inherit; font-size: 15px; color: #EFE9DE">
+<button type="submit" class="btnp" style="height: 44px; padding: 0 16px; border-radius: 8px; border: none; background: #0000FD; color: #FFFFFF; font-family: inherit; font-weight: 500; font-size: 14px; cursor: pointer; flex: none">S’inscrire</button>
+</div>
+</form>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 0; font-size: 14px; color: #EFE9DE">Inscription enregistrée, merci</p>
+</sc-if>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 24px; font-size: 13px; color: #AAA398">
+<span>© 2026 Secteur de Luilu</span>
+<div style="display: flex; gap: 20px">
+<a href="https://web.facebook.com/profile.php?id=61560333684998" class="lnk" style="color: #AAA398">Facebook</a>
+<a href="https://x.com/sluilu" class="lnk" style="color: #AAA398">X</a>
+<a href="https://www.youtube.com/channel/UCRkuQ9Dh3tPoJ53FFzxafVg" class="lnk" style="color: #AAA398">YouTube</a>
+</div>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"autoplay":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":10940}}'>
+var B = function (id) { return '/_blob/' + id; };
+var IMG = {
+  n1: B('fafbda97c68f162f15328d76401c51f5'), n2: B('3620b8c725326a1de8e60d6ca0672008'), n3: B('f69c34f9d2e65f8b3bc47c73a6362ec5'),
+  n4: B('b0a6f53ead2c85f11e463e0261f874f0'), n5: B('9dc0e6e7333ed57aa1951e81306481fa'), n6: B('4e61d7ddd65638955b1989c7a07ebbf8'),
+  n7: B('42cfaaa88728f30db0663e3c8648243d'), n8: B('e9800e972dc3d85e7aab4461b6cf731b'), n9: B('ff5f6f21a8144bd2ac4d94200e6dc0dd'),
+  n10: B('328310d09083a8a705f55c5da0d4b93a'),
+  a0: B('b11be622a221f113aedcba9e052a0a7a'), a1: B('159a5a40c24024b7ad0cac995729070f'), a2: B('04ceeac16c067322ce85a27be07ffb3d'),
+  a3: B('0937e5f0e06858de9eebc86039d864c7'), a4: B('8b12a1e0adf19c0ae591bf31d17659ca'), a5: B('f93b090294a481931862b338623ea6c3'),
+  a6: B('3f3a6a47b03bd2afa4f92cd2c2e99cc9'),
+  mineCasque: B('3d933b438a77bf98758d694e818e74c3'), mineMinerai: B('749a105fa1ca9660a1adf6aca96da77e'),
+  mineFosse: B('ed4c03761f46c3dc8e202a1ad5f71ed5'), mineRoue: B('22c55e24168f1b3c1b8d644cc296edb3'),
+  tourStatue: B('56b4d19167487b746cf7cbf8157c617e'),
+  cultBus: B('3ad9e63219d59eebb1fb2abdc2b99b59'), cultMasques: B('8ffef7b16d9f8a7cbc6e987c7787c48e'),
+  eduClasse: B('3dd2fc3c520c51750fa60b9c81ee5dde'),
+  salBalai: B('35c4e2b288ec2cce7706d252da16b65b'),
+  memChaises: B('c9e04403c751aa3826608660f0654ca8')
+};
+var NEWS = 'https://secteurdeluilu.cd/news/';
+var ARTICLES = [
+  { cats: ['education'], cat: 'Éducation', date: '10.09.2026', place: 'Mwanfwe', img: IMG.n1, pos: 'center', url: 'Article.dc.html',
+    title: 'Les élèves de Mwanfwe, Kabange et Kasola bénéficient de kits scolaires', alt: 'La cheffe de secteur remet des kits scolaires à des enfants à Mwanfwe',
+    excerpt: 'Betty Kyando Katoke, cheffe de secteur de Luilu, s’est rendue le lundi 31 août 2026 dans le groupement Mwanfwe pour poursuivre sa campagne de distribution de kits scolaires.' },
+  { cats: ['education'], cat: 'Éducation', date: '10.09.2026', place: 'Mpwene', img: IMG.n2, pos: 'center', url: NEWS + 'la-rentree-scolaire-fait-les-lignes-a-mpwene/',
+    title: 'La rentrée scolaire fait les lignes à Mpwene', alt: 'Foule d’élèves rassemblés devant une école à Mpwene',
+    excerpt: 'À l’approche de la rentrée 2026-2027, le samedi 29 août 2026, la cheffe de secteur a doté les élèves de Mutanda, Wasela et Mpwene en kits scolaires.' },
+  { cats: ['education'], cat: 'Éducation', date: '09.09.2026', place: 'Disombo · Mulomba', img: IMG.n3, pos: 'center', url: NEWS + 'le-signal-fort-de-betty-kyando-pour-la-scolarisation-des-enfants-de-disombo-et-mulomba/',
+    title: 'Le signal fort de Betty Kyando pour la scolarisation des enfants de Disombo et Mulomba', alt: 'Distribution de sacs à dos scolaires à Disombo',
+    excerpt: 'À l’approche de la rentrée scolaire, le secteur de Luilu affiche un signal fort dans le groupement de Mwilu, à Disombo et Mulomba.' },
+  { cats: ['environnement'], cat: 'Environnement', date: '27.08.2026', place: 'Golf Plateau', img: IMG.n4, pos: 'center', url: NEWS + 'au-quartier-golf-plateau-betty-kyando-lance-lassaut-contre-linsalubrite/',
+    title: 'Au quartier Golf Plateau, Betty Kyando lance l’assaut contre l’insalubrité', alt: 'Agent de la brigade d’assainissement arrosant un espace vert',
+    excerpt: 'Poursuivant son engagement de faire de son entité une juridiction saine et durable, la cheffe de secteur a déployé la brigade d’assainissement le 26 août.' },
+  { cats: ['environnement'], cat: 'Environnement', date: '20.08.2026', place: 'Musompo · Lupundu', img: IMG.n5, pos: 'center', url: NEWS + 'a-musompo-lupundu-lualaba-gare-et-mupanja-les-operations-dassainissement-sintensifient/',
+    title: 'À Musompo, Lupundu, Lualaba Gare et Mupanja, les opérations d’assainissement s’intensifient', alt: 'Balayage de la voie publique par la brigade d’assainissement',
+    excerpt: 'Mobilisée le mercredi 19 août sur instruction de la cheffe de secteur, la brigade d’assainissement a mené de nouvelles opérations de salubrité.' },
+  { cats: ['education'], cat: 'Éducation', date: '17.08.2026', place: 'Kawama · Kisenda', img: IMG.n6, pos: 'center 30%', url: NEWS + 'a-kawama-et-kisenda-la-cheffe-de-secteur-equipe-les-ecoliers-en-kits-scolaires-complets/',
+    title: 'À Kawama et Kisenda, la cheffe de secteur équipe les écoliers en kits scolaires complets', alt: 'La cheffe de secteur Betty Kyando Katoke à Kawama',
+    excerpt: 'À quelques semaines de la rentrée scolaire 2026-2027, le secteur de Luilu démarre l’année sous un signal positif.' },
+  { cats: ['education'], cat: 'Éducation', date: '11.08.2026', place: 'Mwanza-Mpango', img: IMG.n7, pos: 'center', url: NEWS + 'lancement-de-la-deuxieme-phase-de-dotation-en-fournitures-scolaires-a-mwanza-mpango/',
+    title: 'Lancement de la deuxième phase de dotation en fournitures scolaires à Mwanza-Mpango', alt: 'Remise de fournitures scolaires à Mwanza-Mpango',
+    excerpt: 'Au village Mwanza-Mpango, dans le groupement Mwanfwe, Fiston N’sungu a lancé la deuxième phase au nom de la cheffe de secteur.' },
+  { cats: ['environnement', 'sante', 'vielocale'], cat: 'Environnement', date: '10.08.2026', place: 'Mupanja · Musompo', img: IMG.n8, pos: 'center', url: NEWS + 'a-mupanja-lupundu-et-musompo-la-brigade-dassainissement-intensifie-les-operations-de-salubrite/',
+    title: 'À Mupanja, Lupundu et Musompo, la brigade d’assainissement intensifie les opérations de salubrité', alt: 'Engin de chantier évacuant des déchets à Mupanja',
+    excerpt: 'La brigade d’assainissement s’active davantage sur le terrain chaque jour ouvrable pour les travaux de salubrité.' },
+  { cats: ['emploi'], cat: 'Emploi', date: '04.08.2026', place: 'Siège administratif', img: IMG.n9, pos: 'center', url: NEWS + 'luilu-betty-kyando-renforce-le-parc-automobile-du-secteur/',
+    title: 'Betty Kyando renforce le parc automobile du secteur', alt: 'La cheffe de secteur près des nouveaux véhicules du secteur',
+    excerpt: 'Au siège administratif central du Secteur de Luilu, le jeudi 30 juillet, la cheffe de secteur a renforcé le parc automobile de l’administration.' },
+  { cats: ['faits'], cat: 'Faits divers', date: '04.08.2026', place: 'Kolwezi', img: IMG.n10, pos: 'center 20%', url: NEWS + 'lualaba-genocost-2026-betty-kyando-sassocie-a-la-commemoration-aux-cotes-de-la-gouverneure/',
+    title: 'Genocost 2026 : Betty Kyando s’associe à la commémoration aux côtés de la Gouverneure', alt: 'Affiche de la commémoration du Genocost, 2 août 2026',
+    excerpt: 'Au Lualaba, le dimanche 2 août 2026, une messe de recueillement a réuni les autorités locales à la cathédrale Sainte-Marie.' }
+];
+var FILTERS = [
+  { key: 'all', label: 'Toutes' }, { key: 'education', label: 'Éducation' }, { key: 'environnement', label: 'Environnement' },
+  { key: 'sante', label: 'Santé' }, { key: 'vielocale', label: 'Vie locale' }, { key: 'emploi', label: 'Emploi' }, { key: 'faits', label: 'Faits divers' }
+];
+var HERO = [0, 3, 1, 8];
+var SLIDE_MS = 7000;
+function letters(t, start) {
+  var k = 0;
+  return t.split(' ').map(function (w) {
+    return { l: w.split('').map(function (c) { var d = (start || 120) + Math.min(k++ * 16, 900); return { c: c, dl: d + 'ms' }; }) };
+  });
+}
+var RV = ['bref', 'realisations', 'rentree', 'axes', 'boutique', 'multimedia', 'annonces', 'appels', 'photo', 'decouvrir', 'histoire', 'contact'];
+var HEADLINE = 'Les réalisations du secteur, localité par localité';
+var FACTS = [
+  { label: 'Superficie', n: 3871, u: 'km²' }, { label: 'Groupements', n: 4, u: '' }, { label: 'Pont sur le Lualaba', n: 710, u: 'm' },
+  { label: 'Terres agricoles ajoutées', n: 500, u: 'ha' }, { label: 'Création du secteur', n: 1943, u: '', fixed: true }
+];
+var NAV = [
+  { id: 'top', label: 'Accueil' }, { id: 'realisations', label: 'Réalisations' }, { id: 'boutique', label: 'Boutique' }, { id: 'multimedia', label: 'Vidéos' },
+  { id: 'annonces', label: 'Annonces' }, { id: 'appels', label: 'Appels d’offres' }, { id: 'decouvrir', label: 'Découvrir' },
+  { id: 'histoire', label: 'À propos' }, { id: 'contact', label: 'Contact' }
+];
+var PLACES = ['Mwanfwe', 'Mpwene', 'Mwilu', 'Kabange', 'Kasola', 'Disombo', 'Mulomba', 'Kawama', 'Kisenda', 'Mwanza-Mpango', 'Golf Plateau', 'Musompo', 'Lupundu', 'Lualaba Gare', 'Mupanja', 'Joli-Site', 'Lengé'];
+var MM = 'https://secteurdeluilu.cd/multimedia/';
+var VIDEOS = [
+  { img: IMG.a0, date: '18.06.2026', pos: 'center 25%', url: MM + 'offensive-sanitaire-la-vaccination-des-enfants-de-0-15-mois-en-premiere-ligne/', title: 'Offensive sanitaire : la vaccination des enfants de 0 à 15 mois en première ligne', alt: 'Lancement de la campagne de vaccination' },
+  { img: IMG.a1, date: '29.04.2026', pos: 'center', url: MM + 'mise-a-jour-de-letude-dimpact-environnemental-et-social-de-mumi/', title: 'Mise à jour de l’étude d’impact environnemental et social de Mumi', alt: 'Séance de travail sur l’étude d’impact de Mumi' },
+  { img: IMG.a2, date: '27.01.2026', pos: 'center', url: MM + 'luilu-betty-kyando-receptionne-un-lot-important-de-bancs-pupitres-pour-les-ecoles-publiques-de-son-entite/', title: 'Réception d’un lot de bancs-pupitres pour les écoles publiques', alt: 'Rangées de bancs-pupitres neufs' },
+  { img: IMG.a3, date: '11.11.2025', pos: 'center', url: MM + 'operation-dassainissement-du-milieu-a-joli-site-et-sur-la-rn39-troncon-musompo-kawama/', title: 'Assainissement à Joli-Site et sur la RN39, tronçon Musompo–Kawama', alt: 'Route RN39 après assainissement' },
+  { img: IMG.a4, date: 'Agropastoral', pos: 'center', url: MM + 'reception-dengrais-npk-pour-booster-la-productivite-agricole-locale/', title: 'Réception d’engrais NPK pour la productivité agricole locale', alt: 'Sacs d’engrais NPK entreposés' },
+  { img: IMG.a5, date: 'Éducation', pos: 'center', url: MM, title: 'Écoles construites et équipées à Pumba, Bono, Kahongo, Kazembe et Mupanja', alt: 'Élèves saluant devant leur nouvelle école' },
+  { img: IMG.a6, date: 'Made in Luilu', pos: 'center', url: MM, title: 'La farine de maïs « Made in Luilu » bientôt sur le marché', alt: 'Affiche de lancement de la farine de maïs du secteur' }
+];
+var ANNONCES = [
+  { date: '01.06.2026', tag: 'Hygiène publique', url: 'https://secteurdeluilu.cd/annonces/lancement-de-la-campagne-de-sensibilisation-a-lhygiene-publique/',
+    title: 'Lancement de la campagne de sensibilisation à l’hygiène publique', text: 'Trente jours de sensibilisation dans les quatre groupements du secteur.' },
+  { date: '22.04.2026', tag: 'Agriculture', url: 'https://secteurdeluilu.cd/annonces/exposition-agricole-lualaba-2026/',
+    title: 'Exposition agricole Lualaba 2026', text: 'Troisième édition du 7 au 9 mai : agriculture, mines et sécurité alimentaire.' },
+  { date: '09.02.2026', tag: 'Jeunesse', url: 'https://secteurdeluilu.cd/annonces/construire-lavenir-cest-investir-dans-la-jeuneusse/',
+    title: 'Construire l’avenir, c’est investir dans la jeunesse', text: 'Le secteur réaffirme son engagement envers les jeunes de Luilu.' },
+  { date: '12.11.2025', tag: 'Agropastoral', url: 'https://secteurdeluilu.cd/annonces/ambition-agropastorale/',
+    title: 'Ambition agropastorale', text: 'À Lengé, d’anciennes terres en friche sont devenues des champs de maïs cultivés avec du matériel moderne.' },
+  { date: '16.10.2025', tag: 'Made in Luilu', url: 'https://secteurdeluilu.cd/annonces/',
+    title: 'Bientôt sur le marché : la farine de maïs produite localement', text: 'Issue du projet agropastoral de Lengé, la farine « Made in Luilu » arrive pour la population.' }
+];
+var AO = 'https://secteurdeluilu.cd/appels-d-offres/';
+var AOS = [
+  { type: 'FOURNITURES', ref: 'AAO-01-F-CGPMP-SL-025', url: AO + 'acquisition-des-produits-chimiques-et-organiques-npk-uree-herbicides-e-t-pesticides/',
+    title: 'Acquisition de produits chimiques et organiques (NPK, urée, herbicides et pesticides)', text: 'Offres sous pli fermé pour la fourniture d’engrais, d’urée, d’herbicides et de pesticides.' },
+  { type: 'FOURNITURES', ref: 'AAO-002-F-CGPMP-SL-025', url: AO,
+    title: 'Acquisition de semences variées (maïs, choux, tomate, oignons, poivrons, pastèque)', text: 'Semences de cultures vivrières et maraîchères pour le programme agricole du secteur.' },
+  { type: 'TRAVAUX', ref: 'AAO-009-T-CGPMP-SL-025', url: AO + 'construction-des-etangs-dans-le-secteur-de-lulu/',
+    title: 'Construction d’étangs dans le Secteur de Luilu', text: 'Étangs piscicoles, ouverts aux candidats éligibles selon les spécifications techniques.' },
+  { type: 'TRAVAUX', ref: 'AAO-004-T-CGPMP-SL-025', url: AO + 'asphaltage-des-avenues-sur-cinq-kilometres-au-quartier-joli-site/',
+    title: 'Asphaltage de cinq kilomètres d’avenues au quartier Joli-Site', text: 'Appel d’offres public pour l’asphaltage d’environ cinq kilomètres d’avenues.' },
+  { type: 'TRAVAUX', ref: 'AAO-008-T-CGPMP-SL-025', url: AO + 'construction-dun-poulailler-dans-le-secteur-de-luilu/',
+    title: 'Construction d’un poulailler dans le Secteur de Luilu', text: 'Ouvert aux candidats éligibles selon les spécifications techniques.' },
+  { type: 'SERVICES', ref: 'AAO-047-PS-CGPMP-SL-025', url: AO + 'entretien-des-outils-informatiques-des-bureaux-du-secteur-de-luilu/',
+    title: 'Entretien des outils informatiques des bureaux du secteur', text: 'Maintenance du matériel informatique des bureaux, selon les termes de référence.' }
+];
+var AO_LABEL = { 'FOURNITURES': 'Fournitures', 'TRAVAUX': 'Travaux', 'SERVICES': 'Services' };
+var AO_TYPES = [{ key: 'all', label: 'Tous les avis' }, { key: 'TRAVAUX', label: 'Travaux' }, { key: 'FOURNITURES', label: 'Fournitures' }, { key: 'SERVICES', label: 'Services' }];
+var AXES = [
+  { key: 'education', count: '5', unit: 'actions récentes', title: 'Éducation', img: IMG.eduClasse, alt: 'Élèves attentifs en salle de classe', pos: 'center',
+    text: 'Kits scolaires, bancs-pupitres et écoles équipées pour la rentrée 2026-2027.' },
+  { key: 'environnement', count: '3', unit: 'actions récentes', title: 'Salubrité', img: IMG.salBalai, alt: 'Agent de propreté balayant la chaussée', pos: 'center 40%',
+    text: 'La brigade d’assainissement mobilisée dans les quartiers chaque jour ouvrable.' },
+  { key: 'emploi', count: '1', unit: 'action récente', title: 'Services publics', img: IMG.n9, alt: 'La cheffe de secteur devant les nouveaux véhicules du secteur', pos: 'center 30%',
+    text: 'Un parc automobile renforcé pour une administration plus proche des habitants.' },
+  { key: 'faits', count: '1', unit: 'action récente', title: 'Mémoire et solidarité', img: IMG.memChaises, alt: 'Image de recueillement', pos: 'center',
+    text: 'Le secteur aux côtés des autorités provinciales pour le Genocost 2026.' }
+];
+var TABS = {
+  mines: { label: 'Mines', kicker: 'Mines et industrie', title: 'Le cuivre et le cobalt au cœur de l’économie',
+    text: 'Le sous-sol de Luilu abrite des mines de cuivre et de cobalt exploitées par des entreprises industrielles, une activité vitale pour l’économie du pays.',
+    chips: ['Kamoto Copper Company', 'Metalkol', 'Cuivre', 'Cobalt'],
+    imgs: [{ src: IMG.mineFosse, alt: 'Mine à ciel ouvert en gradins', cap: 'Exploitation à ciel ouvert', pos: 'center' },
+      { src: IMG.mineCasque, alt: 'Agent minier en tenue de sécurité devant une usine', cap: 'Sur un site de traitement', pos: 'center 30%' },
+      { src: IMG.mineMinerai, alt: 'Minerai de cuivre et de cobalt dans des mains', cap: 'Minerai de cuivre et de cobalt', pos: 'center' },
+      { src: IMG.mineRoue, alt: 'Engin d’extraction sur un site minier', cap: 'Engins d’extraction', pos: 'center' }] },
+  agri: { label: 'Agriculture', kicker: 'Une terre nourricière', title: 'De vastes terres arables, une ambition agropastorale',
+    text: 'Le territoire dispose de vastes surfaces propices au manioc, au maïs, aux oléagineux, aux céréales et aux fruits. Avec 500 hectares supplémentaires et le projet de Lengé, le secteur mise sur une agriculture modernisée.',
+    chips: ['Manioc', 'Maïs', 'Oléagineux', 'Céréales', 'Fruits', 'Exploitation forestière'],
+    imgs: [{ src: IMG.a4, alt: 'Sacs d’engrais NPK', cap: 'Réception d’engrais NPK', pos: 'center' }] },
+  produits: { label: 'Produits du secteur', kicker: 'Made in Luilu', title: 'Ce que Luilu produit',
+    text: 'Au-delà du manioc et du maïs, désormais transformé en farine locale, le secteur se distingue par des produits de cueillette recherchés et un artisanat transmis de génération en génération.',
+    chips: ['Farine de maïs', 'Champignons « Buyoka »', 'Miel sauvage', 'Mangues'],
+    imgs: [{ src: IMG.a6, alt: 'Affiche de la farine de maïs produite à Luilu', cap: 'Farine de maïs du secteur', pos: 'center' }] },
+  sites: { label: 'Sites touristiques', kicker: 'Patrimoine et paysages', title: 'Des sites à explorer',
+    text: 'Le pont en béton de 710 mètres sur le Lualaba, le barrage de Nzilo, Wansela, Katebi et Mansubu font de Luilu une destination pour les voyageurs en quête d’authenticité.',
+    chips: ['Pont sur le Lualaba, 710 m', 'Barrage de Nzilo', 'Wansela', 'Katebi', 'Mansubu'],
+    imgs: [{ src: IMG.tourStatue, alt: 'Monument en bronze sur une place publique', cap: 'Patrimoine et monuments', pos: 'center 30%' }] },
+  culture: { label: 'Culture', kicker: 'Traditions vivantes', title: 'Une culture vécue au quotidien',
+    text: 'Villages traditionnels, rythmes, tenues, marchés et festivités : la culture des communautés Bene Mitumba, Balunda et Bene Nsompe se vit au quotidien.',
+    chips: ['Villages traditionnels', 'Masques et artisanat', 'Marchés', 'Festivités'],
+    imgs: [{ src: IMG.cultMasques, alt: 'Masques traditionnels sculptés', cap: 'Masques traditionnels', pos: 'center' },
+      { src: IMG.cultBus, alt: 'Personnes portant des masques sculptés', cap: 'Art et traditions vivantes', pos: 'center 30%' }] }
+};
+var TAB_ORDER = ['mines', 'sites', 'culture', 'agri', 'produits'];
+var TIMELINE = [
+  { year: '1943', text: 'Création du secteur le 2 avril, par l’arrêté n° 12 du gouverneur de la Province d’Élisabethville.',
+    more: 'Groupements fondateurs : Mwilu (Bene Mitumba), Kazembe (Balunda) et Mpwene (Bene Nsompe).' },
+  { year: '1946', text: 'Nomination puis investiture de Kazembe Mumba Louis comme chef de secteur.',
+    more: 'Investiture officielle le 18 mai 1946, présidée par l’administrateur du territoire de Kolwezi.' },
+  { year: '1976', text: 'L’ordonnance n° 76-299 crée la ville de Kolwezi et le territoire de Mutshatsha, dont Luilu fait désormais partie.',
+    more: 'Les secteurs voisins de Mukuleshi et Lufupa sont créés à la même occasion.' },
+  { year: '1985', text: 'Élection de Mwanfwe Mwepu Roger, étape vers la démocratisation de la désignation des chefs de secteur.',
+    more: 'Le mandat de Masengo Kamam Ba Kabongo restera le plus long de l’histoire du secteur, près de trois décennies.' },
+  { year: '2026', text: 'Sous Betty Kyando Katoke, l’action se concentre sur l’éducation, la salubrité, l’agriculture et les services publics.',
+    more: 'Kits scolaires, brigade d’assainissement, projet agropastoral de Lengé et parc automobile renforcé.' }
+];
+function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+var TX = '#1F1B16', TX2 = '#5E554A', ACC = '#0000FD', LINE2 = 'rgba(31,27,22,.16)';
+var UNDER = 'inset 0 -2px 0 #0000FD';
+
+var FC = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FC'; };
+var RATE = 0.10;
+var DELIVERY_FEE = 5000;
+var PRODUCTS = [
+  { id: 'porc', name: 'Viande de porc', unit: 'Au kilo', per: 'kg', price: 15000, kind: 'none',
+    desc: 'Viande de porc fraîche, découpée et pesée à la commande.' },
+  { id: 'farine', name: 'Farine de maïs', unit: 'Sac de 25 kg', per: 'sac', price: 45000, kind: 'img', img: IMG.a6,
+    alt: 'Sac de farine de maïs « Made in Luilu »', desc: 'Farine « Made in Luilu », issue du projet agropastoral de Lengé.' },
+  { id: 'poisson', name: 'Poisson frais', unit: 'Au kilo', per: 'kg', price: 18000, kind: 'none',
+    desc: 'Poisson frais, nettoyé à la demande et conservé au froid.' }
+];
+var OPS = [
+  { id: 'mpesa', name: 'M-Pesa', net: 'Vodacom', initial: 'M' },
+  { id: 'orange', name: 'Orange Money', net: 'Orange', initial: 'O' },
+  { id: 'airtel', name: 'Airtel Money', net: 'Airtel', initial: 'A' },
+  { id: 'afri', name: 'Afrimoney', net: 'Africell', initial: 'Af' }
+];
+var selStyle = function (on) {
+  return { bd: on ? ACC : LINE2, bg: on ? 'rgba(0,0,253,.04)' : '#FDFBF7', sh: on ? 'inset 0 0 0 1px #0000FD' : 'none' };
+};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var seen = {}; RV.forEach(function (id) { seen[id] = false; });
+    this.state = { slide: 0, sgen: 0, hp: false, seen: seen, cnt: 0, scrolled: false, bump: 0, ind: {},
+      filter: 'all', shown: 9, tab: 'mines', tabImg: {}, vid: 0, aoType: 'all',
+      email: '', sent: false, menu: false, nav: 'top', q: '',
+      cart: {}, pick: {}, added: '', cartOpen: false, step: 'cart', delivery: false, op: '', oName: '', oPhone: '', oAddr: '', oMM: '', err: '', order: {},
+      cName: '', cMail: '', cMsg: '', cSent: false };
+    this.remain = SLIDE_MS;
+  }
+  componentDidMount() {
+    var self = this;
+    this.still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.startTimer();
+    this.onScroll = function () {
+      var sc = window.scrollY > 8; var cur = 'top';
+      NAV.forEach(function (n) { var el = document.getElementById(n.id); if (el && el.getBoundingClientRect().top <= 140) cur = n.id; });
+      if (sc !== self.state.scrolled || cur !== self.state.nav) self.setState({ scrolled: sc, nav: cur });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onResize = function () { self.measure(); };
+    window.addEventListener('resize', this.onResize);
+    this.later();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { self.measure(); });
+    var showAll = function () { var o = {}; RV.forEach(function (id) { o[id] = true; }); self.setState({ seen: o, cnt: 1 }); };
+    if (this.still || typeof IntersectionObserver === 'undefined') { showAll(); return; }
+    this.io = new IntersectionObserver(function (entries) {
+      var upd = null;
+      entries.forEach(function (e) {
+        var id = e.target.id;
+        if (e.isIntersecting && !self.state.seen[id]) { upd = upd || Object.assign({}, self.state.seen); upd[id] = true; self.io.unobserve(e.target); if (id === 'bref') self.countUp(); }
+      });
+      if (upd) self.setState({ seen: upd });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    setTimeout(function () { RV.forEach(function (id) { var el = document.getElementById(id); if (el) self.io.observe(el); }); }, 0);
+  }
+  componentWillUnmount() {
+    clearTimeout(this.timer); cancelAnimationFrame(this.raf);
+    window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize);
+    if (this.io) this.io.disconnect();
+  }
+  startTimer() {
+    var self = this;
+    clearTimeout(this.timer);
+    if (this.still || this.props.autoplay === false || this.state.hp) return;
+    this.t0 = Date.now();
+    this.timer = setTimeout(function () { self.setSlide((self.state.slide + 1) % HERO.length); }, this.remain);
+  }
+  setSlide(i) {
+    var self = this;
+    this.remain = SLIDE_MS;
+    this.setState({ slide: i, sgen: this.state.sgen + 1 });
+    setTimeout(function () { self.startTimer(); }, 0);
+  }
+  countUp() {
+    var self = this; var t0 = Date.now();
+    var tick = function () {
+      var p = Math.min(1, (Date.now() - t0) / 1400);
+      self.setState({ cnt: p });
+      if (p < 1) self.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  measure() {
+    var ind = {};
+    ['cats', 'ao', 'tabs'].forEach(function (g) {
+      var el = document.querySelector('[data-group="' + g + '"] [data-on="true"]');
+      if (el && el.offsetWidth) ind[g] = { x: el.offsetLeft, w: el.offsetWidth };
+    });
+    this.setState({ ind: ind });
+  }
+  later() { var self = this; setTimeout(function () { self.measure(); }, 30); }
+  go(id) {
+    this.setState({ menu: false, nav: id });
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ block: 'start' });
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var link = function (id) { return function (e) { if (e) e.preventDefault(); self.go(id); }; };
+    var auto = !this.still && this.props.autoplay !== false;
+    var dl = function (i, step) { return (Math.min(i, 5) * (step || 60)) + 'ms'; };
+
+    var slides = HERO.map(function (idx, i) {
+      var a = ARTICLES[idx]; var on = i === st.slide;
+      return { title: a.title, cat: a.cat, date: a.date, place: a.place, url: a.url, img: a.img, alt: a.alt,
+        op: on ? 1 : 0, vis: on ? 'visible' : 'hidden', hidden: on ? 'false' : 'true', tab: on ? '0' : '-1',
+        tf: on && !self.still ? 'scale(1.06)' : 'scale(1)', sel: on ? 'true' : 'false', n: '0' + (i + 1),
+        on: on ? 'on' : '', words: letters(a.title, 200),
+        lbl: 'Réalisation ' + (i + 1) + ' : ' + a.place, fg: on ? '#FFFFFF' : 'rgba(255,255,255,.62)',
+        fill: on && auto ? (st.sgen % 2 ? 'fillB' : 'fillA') : '', fx: on && !auto ? 1 : 0,
+        go: function () { self.setSlide(i); } };
+    });
+
+    var nq = norm(st.q.trim());
+    var filtered = ARTICLES.filter(function (a) {
+      var okCat = st.filter === 'all' || a.cats.indexOf(st.filter) > -1;
+      var okQ = !nq || norm(a.title + ' ' + a.excerpt + ' ' + a.place + ' ' + a.cat).indexOf(nq) > -1;
+      return okCat && okQ;
+    });
+    var setFilter = function (key, extra) { self.setState(Object.assign({ filter: key, shown: 9 }, extra || {})); self.later(); };
+    var countOf = function (f) { return f.key === 'all' ? ARTICLES.length : ARTICLES.filter(function (a) { return a.cats.indexOf(f.key) > -1; }).length; };
+    var cats = FILTERS.map(function (f) {
+      var on = st.filter === f.key;
+      return { label: f.label, count: countOf(f), pressed: on ? 'true' : 'false', fg: on ? TX : TX2, sh: on && !st.ind.cats ? UNDER : 'none',
+        pick: function () { setFilter(f.key); } };
+    });
+    var mcats = FILTERS.slice(1).map(function (f) {
+      return { label: f.label, count: countOf(f),
+        go: function (e) { if (e) e.preventDefault(); setFilter(f.key, { q: '' }); self.go('realisations'); } };
+    });
+    var visible = filtered.slice(0, st.shown);
+    var nm = Math.min(5, visible.length);
+    var mosaic = visible.slice(0, 5).map(function (a, i) {
+      var big = i === 0;
+      var gc = big ? '1 / 2' : 'auto', gr = big ? 'span 2' : 'auto';
+      if (nm === 2 && i === 1) gr = 'span 2';
+      if (nm === 4 && i === 3) gc = 'span 2';
+      return Object.assign({}, a, { dl: dl(i, 70), big: big, gc: gc, gr: gr, fs: big ? 'clamp(24px, 2.6vw, 34px)' : '18px', pad: big ? '32px' : '20px' });
+    });
+    var rest = visible.slice(5).map(function (a, i) { return Object.assign({}, a, { dl: dl(i % 4, 70) }); });
+    var mosaicCols = nm <= 1 ? '1fr' : (nm <= 3 ? '2fr 1fr' : '2fr 1fr 1fr');
+    var more = filtered.length - visible.length;
+
+    var nav = NAV.map(function (n) {
+      var on = st.nav === n.id;
+      return { label: n.label, href: '#' + n.id, current: on ? 'page' : 'false', dl: (40 + NAV.indexOf(n) * 30) + 'ms',
+        fg: on ? TX : TX2, sh: on ? UNDER : 'none', mbg: on ? '#EFE9DF' : 'transparent', mw: on ? '500' : '400',
+        hfg: on ? '#FFFFFF' : '#AAA398', hsh: on ? 'inset 0 -2px 0 #8C8CFF' : 'none',
+        go: link(n.id) };
+    });
+
+    var axes = AXES.map(function (x, i) {
+      return Object.assign({}, x, { dl: dl(i, 80), pick: function (e) { if (e) e.preventDefault(); setFilter(x.key, { q: '' }); self.go('realisations'); } });
+    });
+
+    var feats = VIDEOS.map(function (v, i) {
+      var on = i === st.vid;
+      return Object.assign({}, v, { op: on ? 1 : 0, vis: on ? 'visible' : 'hidden', hidden: on ? 'false' : 'true', tab: on ? '0' : '-1', tf: on && !self.still ? 'scale(1.05)' : 'scale(1)', on: on ? 'on' : '', words: letters(v.title, 160) });
+    });
+    var vids = VIDEOS.map(function (v, i) {
+      var on = i === st.vid;
+      return { img: v.img, date: v.date, title: v.title, pressed: on ? 'true' : 'false',
+        bg: on ? '#2A2622' : 'transparent', sh: on ? 'inset 0 1px 0 rgba(255,255,255,.06)' : 'none',
+        fg: on ? '#EFE9DE' : '#AAA398', io: on ? 1 : 0.7,
+        pick: function () { self.setState({ vid: i }); } };
+    });
+
+    var aoTypes = AO_TYPES.map(function (t) {
+      var on = st.aoType === t.key;
+      return { label: t.label, pressed: on ? 'true' : 'false', fg: on ? TX : TX2, sh: on && !st.ind.ao ? UNDER : 'none',
+        pick: function () { self.setState({ aoType: t.key }); self.later(); } };
+    });
+    var aos = AOS.filter(function (o) { return st.aoType === 'all' || o.type === st.aoType; }).map(function (o) {
+      var lim = o.limite ? new Date(o.limite + 'T23:59:59') : null, past = !!(lim && lim < new Date());
+      return Object.assign({}, o, { typeLabel: AO_LABEL[o.type], target: o.doc ? '_blank' : '_self',
+        deadline: lim ? (past ? 'Clôturé le ' : 'Date limite : ') + o.limiteTxt : '', dlColor: past ? '#766C60' : '#C40000' });
+    }).map(function (o, i) { return Object.assign(o, { dl: dl(i) });
+    });
+
+    var tabs = TAB_ORDER.map(function (k) {
+      var on = st.tab === k;
+      return { label: TABS[k].label, pressed: on ? 'true' : 'false', fg: on ? TX : TX2, sh: on && !st.ind.tabs ? UNDER : 'none',
+        pick: function () { self.setState({ tab: k }); self.later(); } };
+    });
+    var panels = TAB_ORDER.map(function (k) {
+      var t = TABS[k]; var on = st.tab === k;
+      var cur = Math.min(st.tabImg[k] || 0, t.imgs.length - 1);
+      var multi = t.imgs.length > 1;
+      var imgs = t.imgs.map(function (im, i) {
+        var sel = i === cur;
+        return Object.assign({}, im, { op: sel ? 1 : 0, vis: sel ? 'visible' : 'hidden', pressed: sel ? 'true' : 'false', tf: sel && on && !self.still ? 'scale(1.05)' : 'scale(1)',
+          sh: sel ? 'inset 0 0 0 2px #0000FD' : 'none', to: sel ? 1 : 0.75,
+          label: 'Afficher la photo ' + (i + 1) + ' : ' + im.cap,
+          pick: function () { var o = Object.assign({}, st.tabImg); o[k] = i; self.setState({ tabImg: o }); } });
+      });
+      return Object.assign({}, t, { op: on ? 1 : 0, vis: on ? 'visible' : 'hidden', hidden: on ? 'false' : 'true', on: on ? 'on' : '', words: letters(t.title, 160),
+        tab: on ? '0' : '-1', imgs: imgs, multi: multi,
+        caption: t.imgs[cur].cap, chips: t.chips.map(function (c) { return { t: c }; }) });
+    });
+
+    var timeline = TIMELINE.map(function (m, i) {
+      var last = i === TIMELINE.length - 1;
+      return { year: m.year, text: m.text, more: m.more, bt: last ? ACC : 'rgba(31,27,22,.24)', yc: last ? ACC : TX, dl: (i * 140) + 'ms', dl2: (i * 140 + 120) + 'ms' };
+    });
+
+    // ===== Boutique =====
+    var cart = st.cart;
+    var priceNew = function (p) { return p.price * (1 - RATE); };
+    var lines = PRODUCTS.filter(function (p) { return cart[p.id] > 0; });
+    var subOld = lines.reduce(function (s, p) { return s + p.price * cart[p.id]; }, 0);
+    var subNew = subOld * (1 - RATE);
+    var ship = st.delivery ? DELIVERY_FEE : 0;
+    var total = subNew + ship;
+    var count = lines.reduce(function (s, p) { return s + cart[p.id]; }, 0);
+    var setQty = function (id, q) { var c = Object.assign({}, st.cart); c[id] = Math.max(0, Math.min(99, q)); self.setState({ cart: c }); };
+    var media = function (p) { return { img: p.img || '', hasImg: p.kind === 'img' }; };
+    var products = PRODUCTS.map(function (p) {
+      var inCart = cart[p.id] || 0; var n = st.pick[p.id] || 1;
+      return Object.assign(media(p), { dl: dl(PRODUCTS.indexOf(p), 80), name: p.name, unit: p.unit, per: p.per, desc: p.desc, alt: p.alt || '',
+        priceOld: FC(p.price), priceNew: FC(priceNew(p)),
+        oldLabel: 'Prix normal ' + FC(p.price), pick: n, qty: inCart, inCart: inCart > 0, lineNew: FC(priceNew(p) * inCart),
+        decLabel: 'Diminuer la quantité de ' + p.name, incLabel: 'Augmenter la quantité de ' + p.name,
+        dec: function () { var o = Object.assign({}, st.pick); o[p.id] = Math.max(1, n - 1); self.setState({ pick: o }); },
+        inc: function () { var o = Object.assign({}, st.pick); o[p.id] = Math.min(99, n + 1); self.setState({ pick: o }); },
+        btnLabel: st.added === p.id ? 'Ajouté au panier' : 'Ajouter au panier', btnBg: st.added === p.id ? '#1F1B16' : ACC,
+        add: function () {
+          var c = Object.assign({}, st.cart); c[p.id] = Math.min(99, (c[p.id] || 0) + n);
+          var o = Object.assign({}, st.pick); o[p.id] = 1;
+          self.setState({ cart: c, pick: o, added: p.id, bump: st.bump + 1 });
+          clearTimeout(self.addT); self.addT = setTimeout(function () { self.setState({ added: '' }); }, 1600);
+        } });
+    });
+    var cartLines = lines.map(function (p) {
+      return Object.assign(media(p), { name: p.name, per: p.per, qty: cart[p.id], priceOld: FC(p.price), priceNew: FC(priceNew(p)),
+        lineNew: FC(priceNew(p) * cart[p.id]),
+        decLabel: 'Diminuer ' + p.name, incLabel: 'Augmenter ' + p.name,
+        dec: function () { setQty(p.id, cart[p.id] - 1); }, inc: function () { setQty(p.id, cart[p.id] + 1); },
+        remove: function () { setQty(p.id, 0); } });
+    });
+    var shipOpts = [
+      { on: !st.delivery, label: 'Retrait au secteur', note: 'Gratuit, av. Mwimbi', pick: function () { self.setState({ delivery: false }); } },
+      { on: st.delivery, label: 'Livraison à domicile', note: '+ ' + FC(DELIVERY_FEE), pick: function () { self.setState({ delivery: true }); } }
+    ].map(function (s) { return Object.assign(s, { checked: s.on ? 'true' : 'false' }, selStyle(s.on)); });
+    var ops = OPS.map(function (o) {
+      var on = st.op === o.id;
+      return Object.assign({}, o, { checked: on ? 'true' : 'false', pick: function () { self.setState({ op: o.id, err: '' }); } }, selStyle(on));
+    });
+    var digits = function (s) { return String(s).replace(/\D/g, ''); };
+    var opName = (OPS.filter(function (o) { return o.id === st.op; })[0] || {}).name || '';
+    var step = st.step;
+    var shop = {
+      products: products, lines: cartLines, shipOpts: shipOpts, ops: ops,
+      opsLine: OPS.map(function (o) { return o.name; }).join(', '),
+      deliveryFee: FC(DELIVERY_FEE), delivery: st.delivery,
+      cartCount: count, hasCart: count > 0, cartLabel: 'Ouvrir le panier, ' + count + ' article(s)',
+      showFab: count > 0 && !st.cartOpen,
+      subOld: FC(subOld), discount: FC(subOld * RATE), total: FC(total),
+      shipLabel: st.delivery ? 'Livraison à domicile' : 'Retrait au secteur', shipCost: st.delivery ? FC(DELIVERY_FEE) : 'Gratuit',
+      cartOpen: st.cartOpen,
+      stepCartEmpty: step === 'cart' && count === 0, stepCart: step === 'cart' && count > 0,
+      stepCheckout: step === 'checkout', stepDone: step === 'done',
+      cartTitle: step === 'checkout' ? 'Finaliser la commande' : (step === 'done' ? 'Commande enregistrée' : 'Votre panier'),
+      cartSub: step === 'done' ? 'Paiement en attente de confirmation' : (count + ' article(s) · ' + FC(total)),
+      openCart: function () { self.setState({ cartOpen: true, menu: false, step: st.step === 'done' ? 'cart' : st.step }); },
+      closeCart: function () { self.setState({ cartOpen: false }); },
+      goShop: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ cartOpen: false }); self.go('boutique'); },
+      toCheckout: function () { self.setState({ step: 'checkout', err: '' }); },
+      backToCart: function () { self.setState({ step: 'cart', err: '' }); },
+      oName: st.oName, oPhone: st.oPhone, oAddr: st.oAddr, oMM: st.oMM,
+      onOName: function (e) { self.setState({ oName: e.target.value }); },
+      onOPhone: function (e) { self.setState({ oPhone: e.target.value }); },
+      onOAddr: function (e) { self.setState({ oAddr: e.target.value }); },
+      onOMM: function (e) { self.setState({ oMM: e.target.value }); },
+      sameNumber: function () { self.setState({ oMM: st.oPhone }); },
+      err: st.err, hasErr: !!st.err,
+      placeOrder: function (e) {
+        e.preventDefault();
+        var err = '';
+        if (count === 0) err = 'Votre panier est vide';
+        else if (!st.oName.trim()) err = 'Indiquez votre nom complet';
+        else if (digits(st.oPhone).length < 9) err = 'Indiquez un numéro de téléphone valide';
+        else if (st.delivery && !st.oAddr.trim()) err = 'Indiquez l’adresse de livraison';
+        else if (!st.op) err = 'Choisissez votre service Mobile Money';
+        else if (digits(st.oMM).length < 9) err = 'Indiquez le numéro Mobile Money qui recevra la demande de paiement';
+        if (err) { self.setState({ err: err }); return; }
+        self.setState({ step: 'done', err: '', order: {
+          ref: 'LUILU-' + String(Date.now()).slice(-6), total: FC(total), mm: st.oMM, op: opName, saved: FC(subOld * RATE),
+          shipTitle: st.delivery ? 'Livraison à domicile' : 'Retrait au secteur',
+          shipText: st.delivery ? ('Livraison à : ' + st.oAddr + '. Nous vous appellerons au ' + st.oPhone + ' avant de passer.') : 'Retirez votre commande au 03, av. Mwimbi, Q/ Kasania, Lualaba Mupanja, en présentant le numéro de commande.'
+        } });
+      },
+      orderRef: st.order.ref || '', orderTotal: st.order.total || '', orderMM: st.order.mm || '', orderOp: st.order.op || '',
+      orderSaved: st.order.saved || '', orderShipTitle: st.order.shipTitle || '', orderShipText: st.order.shipText || '',
+      newOrder: function () { self.setState({ cart: {}, step: 'cart', cartOpen: false, order: {}, oAddr: '' }); self.go('boutique'); }
+    };
+
+    return Object.assign(shop, {
+      nav: nav, navTop: nav.filter(function (n) { return n.href !== '#contact'; }), navFoot: nav.slice(1), mcats: mcats,
+      goTop: link('top'), goReal: link('realisations'), goAppels: link('appels'),
+      goEdu: function (e) { if (e) e.preventDefault(); setFilter('education', { q: '' }); self.go('realisations'); }, goMedia: link('multimedia'), goContact: link('contact'),
+      menu: st.menu, menuExpanded: st.menu ? 'true' : 'false',
+      openMenu: function () { self.setState({ menu: true }); },
+      closeMenu: function () { self.setState({ menu: false }); },
+      q: st.q, hasQ: !!nq, resultCount: filtered.length, isEmpty: filtered.length === 0,
+      onQ: function (e) { self.setState({ q: e.target.value, shown: 9 }); },
+      clearQ: function () { self.setState({ q: '' }); },
+      doSearch: function (e) { e.preventDefault(); self.setState({ filter: 'all', shown: 10 }); self.go('realisations'); },
+      slides: slides, heroPz: st.hp ? 'pz' : '',
+      heroWords: HEADLINE.split(' ').map(function (w, i) { return { t: w, dl: (120 + i * 70) + 'ms' }; }),
+      pause: function () {
+        if (st.hp) return;
+        clearTimeout(self.timer); self.remain = Math.max(400, self.remain - (Date.now() - (self.t0 || Date.now())));
+        self.setState({ hp: true });
+      },
+      resume: function () { self.setState({ hp: false }); setTimeout(function () { self.startTimer(); }, 0); },
+      facts: FACTS.map(function (f) {
+        var e = 1 - Math.pow(1 - st.cnt, 3);
+        var n = f.fixed ? f.n : Math.round(f.n * e);
+        return { label: f.label, u: f.u, v: f.fixed ? String(f.n) : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') };
+      }),
+      rv: (function () { var o = {}; RV.forEach(function (id) { o[id] = st.seen[id] ? 'in' : ''; }); return o; })(),
+      ind: (function () {
+        var o = {};
+        ['cats', 'ao', 'tabs'].forEach(function (g) {
+          var m = st.ind[g];
+          o[g] = m ? 'translateX(' + m.x + 'px) scaleX(' + (m.w / 100) + ')' : 'scaleX(0)';
+          o[g + 'Op'] = m ? 1 : 0;
+        });
+        return o;
+      })(),
+      hdrShadow: st.scrolled ? '0 8px 24px rgba(0,0,0,.28)' : 'none',
+      bump: st.bump ? (st.bump % 2 ? 'bA' : 'bB') : '',
+      placesLine: PLACES.join(' · '),
+      cats: cats, mosaic: mosaic, rest: rest, hasRest: rest.length > 0, mosaicCols: mosaicCols,
+      hasMore: more > 0, noMore: more <= 0 && filtered.length > 0, moreCount: more,
+      loadMore: function () { self.setState({ shown: st.shown + 4 }); },
+      axes: axes, feats: feats, vids: vids, chaine: CHAINE, aoCount: AO_COUNT,
+      annonces: ANNONCES.map(function (n, i) { return Object.assign({}, n, { dl: dl(i) }); }), aoTypes: aoTypes, aos: aos,
+      tabs: tabs, panels: panels, timeline: timeline,
+      email: st.email, sent: st.sent, notSent: !st.sent,
+      onEmail: function (e) { self.setState({ email: e.target.value }); },
+      onSubmit: function (e) { e.preventDefault(); if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.email)) self.setState({ sent: true }); },
+      cName: st.cName, cMail: st.cMail, cMsg: st.cMsg, cSent: st.cSent, cNotSent: !st.cSent,
+      onCName: function (e) { self.setState({ cName: e.target.value }); },
+      onCMail: function (e) { self.setState({ cMail: e.target.value }); },
+      onCMsg: function (e) { self.setState({ cMsg: e.target.value }); },
+      cSubmit: function (e) { e.preventDefault(); if (st.cName && st.cMsg && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.cMail)) self.setState({ cSent: true }); }
+    });
+  }
+}
+</script>
+</body>
+</html>

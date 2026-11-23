@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Secteur de Luilu — Article</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap">
+<style>
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+body{margin:0;background:#F7F4EE}
+a{color:#0000FD}a:hover{color:#0000C4}
+.num{font-variant-numeric:tabular-nums}
+.serif{font-family:'Inter Tight','Inter',system-ui,sans-serif;font-weight:600 !important;letter-spacing:-0.02em}
+.lnk{text-decoration:none;transition:color .15s var(--ease)}
+.lnk:hover{text-decoration:underline;text-underline-offset:3px}
+.navl{transition:color .15s var(--ease)}
+.navl:hover{color:#FFFFFF !important}
+.btns-d:hover,.ibtn-d:hover{background:#2A2622 !important}
+.btnp{transition:background-color .15s var(--ease),transform .12s var(--ease)}
+.btnp:hover{background:#0000C4 !important;color:#FFFFFF !important}
+.btnp:active,.btns:active,.ibtn:active{transform:scale(.98)}
+.btns,.ibtn{transition:background-color .15s var(--ease),transform .12s var(--ease)}
+.btns:hover,.ibtn:hover{background:#EFE9DF !important}
+.rowh{transition:background-color .15s var(--ease)}
+.rowh:hover{background:#EFE9DF}
+.card-h .img-h,.thumb img{transition:transform .7s var(--ease)}
+.card-h:hover .img-h,.thumb:hover img{transform:scale(1.04)}
+.arr{transition:transform .2s var(--ease)}
+.lnk:hover .arr{transform:translateX(-3px)}
+.rv .st{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in .st{opacity:1;transform:none}
+.w{display:inline-block;opacity:0;transform:translateY(.35em);animation:wordin .8s var(--ease) forwards}
+@keyframes wordin{to{opacity:1;transform:none}}
+.settle{animation:settle 1.8s var(--ease) both}
+@keyframes settle{from{transform:scale(1.06);opacity:0}to{transform:none;opacity:1}}
+.mi{animation:enter .35s var(--ease) both}
+.card-h:hover .ttl-h{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.drawer{animation:slidein .3s var(--ease)}
+@keyframes slidein{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.fade{animation:fadein .2s var(--ease)}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.enter{animation:enter .45s var(--ease) both}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+:focus-visible{outline:2px solid #0000FD;outline-offset:2px}
+.topnav{display:flex}.mob{display:none !important}
+@media (max-width:1199px){.topnav{display:none !important}.mob{display:inline-flex !important}}
+@media (max-width:860px){.stack{flex-direction:column !important;align-items:stretch !important}.stack>*{flex-basis:auto !important;max-width:none !important}.aside{position:static !important}}
+@media (max-width:560px){.hide-sm{display:none !important}}
+@media (prefers-reduced-motion:reduce){.enter,.drawer,.fade,.w,.settle,.mi{animation:none}.w{opacity:1;transform:none}.rv .st,.card-h .img-h,.thumb img{transition:none}.rv .st{opacity:1;transform:none}}
+</style>
+</helmet>
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #1F1B16; background: #F7F4EE; min-height: 100vh; overflow-x: clip; font-size: 15px; line-height: 1.5">
+
+<!-- Progression de lecture -->
+<div aria-hidden="true" style="position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 40"><div style="height: 2px; width: {{progress}}; background: #0000FD"></div></div>
+
+<header style="position: sticky; top: 0; z-index: 30; background: rgba(20,18,16,.94); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(239,233,222,.1); color: #EFE9DE">
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 24px; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF; flex: none">
+<img src="/_blob/d8fe3bad72e2dea5241bcea2ebae5e46" alt="Logo du Secteur de Luilu" style="width: 44px; height: 44px; display: block; background: #FFFFFF; border-radius: 22px; padding: 2px">
+<span style="display: flex; flex-direction: column; line-height: 1.2">
+<span style="font-size: 17px; font-weight: 600">Secteur de Luilu</span>
+<span class="hide-sm" style="font-size: 12px; color: #AAA398">Administration du secteur</span>
+</span>
+</a>
+<nav aria-label="Navigation principale" class="topnav" style="align-items: center; gap: 24px; height: 72px">
+<sc-for list="{{mnav}}" as="l" hint-placeholder-count="8">
+<a class="navl" href="Main.dc.html" aria-current="{{l.current}}" style="display: inline-flex; align-items: center; height: 72px; color: {{l.hfg}}; box-shadow: {{l.hsh}}; text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap">{{l.label}}</a>
+</sc-for>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px; flex: none">
+<button type="button" class="btns btns-d mob" aria-label="Ouvrir le menu" aria-expanded="{{menuExpanded}}" onClick="{{openMenu}}" style="align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(239,233,222,.22); background: transparent; cursor: pointer; font-family: inherit; font-weight: 500; font-size: 14px; color: #EFE9DE">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+Menu
+</button>
+<a class="btnp hide-sm" href="Main.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 8px; background: #0000FD; color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 14px">Contact</a>
+</div>
+</div>
+</header>
+
+<sc-if value="{{menu}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 60; display: flex; justify-content: flex-end">
+<button type="button" aria-label="Fermer le menu" onClick="{{closeMenu}}" class="fade" style="position: absolute; inset: 0; border: none; padding: 0; background: rgba(28,26,23,.4); cursor: pointer"></button>
+<aside role="dialog" aria-modal="true" aria-label="Menu du site" class="drawer" style="position: relative; width: min(400px, 100%); height: 100%; background: #F7F4EE; display: flex; flex-direction: column; overflow-y: auto; border-left: 1px solid rgba(31,27,22,.09)">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 24px; height: 72px; border-bottom: 1px solid rgba(31,27,22,.09); flex: none">
+<span style="font-size: 17px; font-weight: 600">Secteur de Luilu</span>
+<button type="button" class="ibtn" aria-label="Fermer le menu" onClick="{{closeMenu}}" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); background: transparent; color: #1F1B16; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+<nav aria-label="Menu principal" style="padding: 16px; display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{mnav}}" as="l" hint-placeholder-count="8">
+<a href="Main.dc.html" class="rowh mi" aria-current="{{l.current}}" style="animation-delay: {{l.dl}}; display: flex; align-items: center; height: 44px; padding: 0 8px; border-radius: 8px; background: {{l.mbg}}; color: #1F1B16; text-decoration: none; font-size: 16px; font-weight: {{l.mw}}">{{l.label}}</a>
+</sc-for>
+</nav>
+<div style="margin-top: auto; padding: 24px; border-top: 1px solid rgba(31,27,22,.09); display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+<span style="color: #5E554A">03, av. Mwimbi, Q/ Kasania, Lualaba Mupanja</span>
+<a href="mailto:info@secteurdeluilu.cd" class="lnk" style="font-weight: 500">info@secteurdeluilu.cd</a>
+</div>
+</aside>
+</div>
+</sc-if>
+
+<!-- ============ EN-TÊTE DE L'ARTICLE ============ -->
+<article>
+<div class="enter" style="max-width: 880px; margin: 0 auto; padding: 48px 24px 40px; display: flex; flex-direction: column; gap: 20px">
+<nav aria-label="Fil d’Ariane" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: #5E554A">
+<a href="Main.dc.html" class="lnk" style="color: #5E554A">Accueil</a><span aria-hidden="true">/</span>
+<a href="Main.dc.html" class="lnk" style="color: #5E554A">Réalisations</a><span aria-hidden="true">/</span>
+<span style="color: #1F1B16">Éducation</span>
+</nav>
+<span class="num" style="display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: 14px; color: #5E554A"><span style="width: 6px; height: 6px; background: #0000FD; flex: none"></span><span style="color: #1F1B16; font-weight: 500">Mwanfwe</span><span>· 10.09.2026 · Éducation · Lecture 2 min</span></span>
+<h1 class="serif" aria-label="Les élèves de Mwanfwe, Kabange et Kasola bénéficient de kits scolaires" style="margin: 0; font-weight: 400; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.06; letter-spacing: -0.02em"><sc-for list="{{words}}" as="hw" hint-placeholder-count="10"><span class="w" aria-hidden="true" style="animation-delay: {{hw.dl}}">{{hw.t}}</span> </sc-for></h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #5E554A">La cheffe de secteur poursuit sa campagne de distribution pour que chaque enfant en âge scolaire soit sur le banc de l’école à la rentrée 2026-2027.</p>
+</div>
+<figure style="max-width: 1320px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="height: clamp(300px, 48vw, 600px); border-radius: 16px; overflow: hidden; background: #EFE9DF">
+<img class="settle" src="/_blob/fafbda97c68f162f15328d76401c51f5" alt="La cheffe de secteur remet des kits scolaires à des enfants à Mwanfwe" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</div>
+<figcaption class="num" style="font-size: 13px; color: #766C60">Groupement Mwanfwe, 31.08.2026</figcaption>
+</figure>
+
+<!-- ============ CORPS ============ -->
+<div id="corps" class="stack rv {{rv.corps}}" style="max-width: 1120px; margin: 0 auto; padding: 56px 24px 24px; display: flex; gap: 64px; align-items: flex-start">
+<div class="st" style="flex: 1 1 0; min-width: 0; max-width: 680px; display: flex; flex-direction: column; gap: 24px; font-size: 18px; line-height: 1.75">
+<p style="margin: 0"><span style="font-weight: 500">Betty Kyando Katoke, cheffe de secteur de Luilu,</span> s’est rendue le lundi 31 août 2026 dans le groupement Mwanfwe pour poursuivre sa campagne de distribution de kits scolaires aux écoliers.</p>
+<p style="margin: 0">Une initiative qui a pour but de permettre à tous les enfants en âge scolaire d’être sur le banc de l’école, de soutenir la gratuité de l’enseignement de base, mais aussi d’alléger la tâche des parents pour la rentrée scolaire 2026-2027.</p>
+<blockquote class="serif" style="margin: 16px 0; padding: 0 0 0 24px; box-shadow: inset 2px 0 0 #0000FD; font-size: 26px; line-height: 1.4; color: #1F1B16">Permettre à tous les enfants en âge scolaire d’être sur le banc de l’école.</blockquote>
+<p style="margin: 0">Les élèves de Mwanfwe, Kabange et Kasola ont reçu chacun un kit scolaire, à la satisfaction des bénéficiaires mais aussi des parents d’élèves.</p>
+</div>
+<aside class="aside st" style="transition-delay: .12s; flex: 0 0 300px; min-width: 0; display: flex; flex-direction: column; gap: 32px; position: sticky; top: 104px">
+<dl style="margin: 0; display: flex; flex-direction: column; border-top: 1px solid rgba(31,27,22,.09)">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-bottom: 1px solid rgba(31,27,22,.09)"><dt style="font-size: 13px; color: #766C60">Date</dt><dd class="num" style="margin: 0; font-size: 15px">Lundi 31 août 2026</dd></div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-bottom: 1px solid rgba(31,27,22,.09)"><dt style="font-size: 13px; color: #766C60">Lieu</dt><dd style="margin: 0; font-size: 15px">Groupement Mwanfwe</dd></div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-bottom: 1px solid rgba(31,27,22,.09)"><dt style="font-size: 13px; color: #766C60">Bénéficiaires</dt><dd style="margin: 0; font-size: 15px">Élèves de Mwanfwe, Kabange et Kasola</dd></div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-bottom: 1px solid rgba(31,27,22,.09)"><dt style="font-size: 13px; color: #766C60">Objectif</dt><dd class="num" style="margin: 0; font-size: 15px">Rentrée scolaire 2026-2027</dd></div>
+</dl>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; color: #766C60">Partager l’article</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a class="btns" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fsecteurdeluilu.cd%2Fnews%2Fles-eleves-de-mwanfwe-kabange-et-kasola-beneficient-de-kits-scolaires%2F" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); text-decoration: none; font-size: 14px; font-weight: 500; color: #1F1B16">Facebook</a>
+<a class="btns" href="https://wa.me/?text=https%3A%2F%2Fsecteurdeluilu.cd%2Fnews%2Fles-eleves-de-mwanfwe-kabange-et-kasola-beneficient-de-kits-scolaires%2F" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); text-decoration: none; font-size: 14px; font-weight: 500; color: #1F1B16">WhatsApp</a>
+<button type="button" class="btns" onClick="{{copy}}" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); background: transparent; color: {{copyFg}}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{copyLabel}}</button>
+</div>
+</div>
+</aside>
+</div>
+
+<!-- ============ GALERIE ============ -->
+<section id="galerie" aria-label="Galerie photos" class="rv {{rv.galerie}}" style="max-width: 1320px; margin: 0 auto; padding: 56px 24px 24px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap">
+<h2 class="serif" style="margin: 0; font-weight: 400; font-size: 32px; line-height: 1.15">En images</h2>
+<span class="num" style="font-size: 14px; color: #766C60">6 photos</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px">
+<sc-for list="{{gallery}}" as="g" hint-placeholder-count="6">
+<button type="button" class="thumb st" onClick="{{g.open}}" aria-label="{{g.label}}" style="transition-delay: {{g.dl}}; padding: 0; border: none; border-radius: 12px; overflow: hidden; height: 220px; cursor: zoom-in; background: #EFE9DF">
+<img src="{{g.src}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</button>
+</sc-for>
+</div>
+</section>
+
+<sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Visionneuse photo" class="fade" style="position: fixed; inset: 0; z-index: 70; background: rgba(20,18,16,.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px">
+<img src="{{lbSrc}}" alt="{{lbLabel}}" style="max-width: min(1100px, 100%); max-height: 76vh; border-radius: 12px; object-fit: contain">
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" aria-label="Photo précédente" onClick="{{lbPrev}}" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(239,233,222,.24); background: transparent; color: #EFE9DE; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+</button>
+<span class="num" style="color: #EFE9DE; font-size: 14px; min-width: 56px; text-align: center">{{lbNum}} / 6</span>
+<button type="button" aria-label="Photo suivante" onClick="{{lbNext}}" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(239,233,222,.24); background: transparent; color: #EFE9DE; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+<button type="button" aria-label="Fermer la visionneuse" onClick="{{lbClose}}" style="margin-left: 16px; height: 44px; padding: 0 16px; border-radius: 8px; border: none; background: #F7F4EE; color: #1F1B16; font-family: inherit; font-weight: 500; font-size: 14px; cursor: pointer">Fermer</button>
+</div>
+</div>
+</sc-if>
+</article>
+
+<!-- ============ À LIRE AUSSI ============ -->
+<section id="aussi" class="rv {{rv.aussi}}" style="max-width: 1320px; margin: 0 auto; padding: 80px 24px 96px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 8px; flex-wrap: wrap">
+<h2 class="serif" style="margin: 0; font-weight: 400; font-size: 32px; line-height: 1.15">À lire aussi</h2>
+<a href="Main.dc.html" class="lnk" style="font-weight: 500; font-size: 15px"><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: -3px"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg> Retour au journal des réalisations</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 32px">
+<sc-for list="{{related}}" as="r" hint-placeholder-count="3">
+<a class="card-h st" href="{{r.url}}" style="transition-delay: {{r.dl}}; display: flex; flex-direction: column; gap: 16px; padding: 24px 0; border-top: 1px solid rgba(31,27,22,.09); text-decoration: none; color: #1F1B16">
+<span style="display: block; height: 200px; border-radius: 12px; overflow: hidden; background: #EFE9DF">
+<img class="img-h" src="{{r.img}}" alt="{{r.alt}}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</span>
+<span class="num" style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #5E554A"><span style="width: 6px; height: 6px; background: #0000FD; flex: none"></span><span style="color: #1F1B16; font-weight: 500">{{r.place}}</span> · {{r.date}} · {{r.cat}}</span>
+<span class="serif ttl-h" style="font-size: 21px; line-height: 1.3">{{r.title}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<footer style="background: #141210; color: #EFE9DE">
+<div style="max-width: 1320px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<img src="/_blob/d8fe3bad72e2dea5241bcea2ebae5e46" alt="" style="width: 40px; height: 40px; background: #FFFFFF; border-radius: 20px; padding: 2px">
+<span style="font-size: 14px; color: #AAA398">© 2026 Secteur de Luilu · Province du Lualaba</span>
+</div>
+<a href="Main.dc.html" class="lnk" style="font-weight: 500; font-size: 14px">Retour à l’accueil</a>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2950}}'>
+var G = ['/_blob/1c91a17152dab935eff547ac6cfb4e77', '/_blob/b28b7ca82779a1ab71b736173b220718', '/_blob/3ec925608d47c241101bdd5744ab9c7f',
+  '/_blob/aaebb0f375d666af9c3d5dfc48a78cfe', '/_blob/b43a7fe844a2633e896be397a0e32fd8', '/_blob/5abee31458e684f3ac9e42854a3ccbb5'];
+var NEWS = 'https://secteurdeluilu.cd/news/';
+var RELATED = [
+  { cat: 'Éducation', place: 'Mpwene', date: '10.09.2026', img: '/_blob/3620b8c725326a1de8e60d6ca0672008', alt: 'Élèves rassemblés à Mpwene',
+    title: 'La rentrée scolaire fait les lignes à Mpwene', url: NEWS + 'la-rentree-scolaire-fait-les-lignes-a-mpwene/' },
+  { cat: 'Éducation', place: 'Disombo · Mulomba', date: '09.09.2026', img: '/_blob/f69c34f9d2e65f8b3bc47c73a6362ec5', alt: 'Distribution de sacs à dos à Disombo',
+    title: 'Le signal fort de Betty Kyando pour la scolarisation des enfants de Disombo et Mulomba', url: NEWS + 'le-signal-fort-de-betty-kyando-pour-la-scolarisation-des-enfants-de-disombo-et-mulomba/' },
+  { cat: 'Environnement', place: 'Golf Plateau', date: '27.08.2026', img: '/_blob/b0a6f53ead2c85f11e463e0261f874f0', alt: 'Brigade d’assainissement à Golf Plateau',
+    title: 'Au quartier Golf Plateau, Betty Kyando lance l’assaut contre l’insalubrité', url: NEWS + 'au-quartier-golf-plateau-betty-kyando-lance-lassaut-contre-linsalubrite/' }
+];
+var TITLE = 'Les élèves de Mwanfwe, Kabange et Kasola bénéficient de kits scolaires';
+var MNAV = ['Accueil', 'Réalisations', 'Boutique', 'Vidéos', 'Annonces', 'Appels d’offres', 'Découvrir', 'À propos'];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { menu: false, lb: -1, copied: false, progress: 0, seen: { corps: false, galerie: false, aussi: false } };
+  }
+  componentDidMount() {
+    var self = this;
+    this.onScroll = function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      self.setState({ progress: h > 0 ? Math.min(100, Math.round(window.scrollY / h * 100)) : 0 });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    var ids = ['corps', 'galerie', 'aussi'];
+    var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (still || typeof IntersectionObserver === 'undefined') { self.setState({ seen: { corps: true, galerie: true, aussi: true } }); return; }
+    this.io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { var o = Object.assign({}, self.state.seen); o[e.target.id] = true; self.setState({ seen: o }); self.io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    setTimeout(function () { ids.forEach(function (id) { var el = document.getElementById(id); if (el) self.io.observe(el); }); }, 0);
+  }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); if (this.io) this.io.disconnect(); }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var n = G.length;
+    return {
+      progress: st.progress + '%',
+      words: TITLE.split(' ').map(function (w, i) { return { t: w, dl: (100 + i * 60) + 'ms' }; }),
+      rv: { corps: st.seen.corps ? 'in' : '', galerie: st.seen.galerie ? 'in' : '', aussi: st.seen.aussi ? 'in' : '' },
+      menu: st.menu, menuExpanded: st.menu ? 'true' : 'false',
+      openMenu: function () { self.setState({ menu: true }); },
+      closeMenu: function () { self.setState({ menu: false }); },
+      mnav: MNAV.map(function (l) {
+        var on = l === 'Réalisations';
+        return { label: l, dl: (40 + MNAV.indexOf(l) * 30) + 'ms', current: on ? 'page' : 'false', fg: on ? '#1F1B16' : '#5E554A', sh: on ? 'inset 0 -2px 0 #0000FD' : 'none',
+          mbg: on ? '#EFE9DF' : 'transparent', mw: on ? '500' : '400',
+          hfg: on ? '#FFFFFF' : '#AAA398', hsh: on ? 'inset 0 -2px 0 #8C8CFF' : 'none' };
+      }),
+      gallery: G.map(function (src, i) {
+        return { src: src, dl: (i * 60) + 'ms', label: 'Agrandir la photo ' + (i + 1) + ' sur ' + n, open: function () { self.setState({ lb: i }); } };
+      }),
+      lbOpen: st.lb > -1, lbSrc: st.lb > -1 ? G[st.lb] : '', lbNum: st.lb + 1, lbLabel: 'Photo ' + (st.lb + 1) + ' de la distribution de kits scolaires',
+      lbPrev: function () { self.setState({ lb: (st.lb + n - 1) % n }); },
+      lbNext: function () { self.setState({ lb: (st.lb + 1) % n }); },
+      lbClose: function () { self.setState({ lb: -1 }); },
+      copy: function () {
+        try { navigator.clipboard.writeText('https://secteurdeluilu.cd/news/les-eleves-de-mwanfwe-kabange-et-kasola-beneficient-de-kits-scolaires/'); } catch (e) {}
+        self.setState({ copied: true });
+        setTimeout(function () { self.setState({ copied: false }); }, 2200);
+      },
+      copyLabel: st.copied ? 'Lien copié' : 'Copier le lien',
+      copyFg: st.copied ? '#0000FD' : '#1F1B16',
+      related: RELATED.map(function (r, i) { return Object.assign({}, r, { dl: (i * 80) + 'ms' }); })
+    };
+  }
+}
+</script>
+</body>
+</html>

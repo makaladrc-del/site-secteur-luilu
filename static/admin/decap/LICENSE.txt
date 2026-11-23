@@ -1,0 +1,3 @@
+Decap CMS 3.18.0 — https://decapcms.org — licence MIT, © Netlify, Inc. et contributeurs Decap CMS.
+netlify-identity-widget 2.0.3 — licence MIT, © Netlify, Inc.
+Fichiers distribués sans modification (paquets npm decap-cms et netlify-identity-widget).
