@@ -123,6 +123,66 @@ collections:
       - { label: Lien (si pas de PDF), name: lien, widget: string, required: false }
       - { label: Publié sur le site, name: publie, widget: boolean, default: true, required: false }
 
+  - name: emplois
+    label: Offres d'emploi
+    label_singular: offre d'emploi
+    description: "Postes, stages et missions. Chaque offre a sa page sur le site, avec les instructions pour postuler."
+    folder: content/emplois
+    extension: json
+    format: json
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: title
+    summary: "{{date_publication | date('DD.MM.YYYY')}} · {{title}}"
+    sortable_fields: [date_publication, title]
+    editor: { preview: false }
+    fields:
+      - { label: Intitulé du poste, name: title, widget: string }
+      - { label: Référence (facultatif), name: reference, widget: string, required: false }
+      - { label: Type de contrat, name: contrat, widget: select, default: CDD,
+          options: [CDI, CDD, Stage, Consultance, Journalier, Bénévolat] }
+      - { label: Lieu, name: lieu, widget: string, default: "Secteur de Luilu" }
+      - { label: Date de publication, name: date_publication, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
+      - { label: Date limite de candidature, name: date_limite, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true, required: false, hint: "Affichée en rouge ; devient « Clôturé le … » une fois la date passée." }
+      - { label: Résumé, name: resume, widget: text, hint: "Deux phrases au plus, affichées dans la liste des offres." }
+      - label: Description du poste
+        name: corps
+        widget: markdown
+        required: false
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list]
+        editor_components: []
+        modes: [rich_text]
+        hint: "Missions, profil recherché, conditions…"
+      - { label: Comment postuler, name: comment_postuler, widget: text, required: false, hint: "Ex. : Déposez CV et lettre de motivation au secrétariat du secteur, 03 av. Mwimbi." }
+      - { label: E-mail de candidature (facultatif), name: email_candidature, widget: string, required: false }
+      - { label: Fiche de poste (PDF, facultatif), name: document, widget: file, required: false }
+      - { label: Image (facultatif), name: image, widget: image, required: false }
+      - { label: Publiée sur le site, name: publie, widget: boolean, default: true, required: false }
+
+  - name: produits
+    label: Boutique
+    label_singular: produit
+    description: "Produits vendus sur le site. Le prix affiché est le prix normal ; la remise des Réglages s'applique automatiquement."
+    folder: content/produits
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: name
+    summary: "{{name}} · {{prix}} FC / {{par}}"
+    sortable_fields: [ordre, name, prix]
+    editor: { preview: false }
+    fields:
+      - { label: Nom du produit, name: name, widget: string }
+      - { label: Conditionnement, name: unite, widget: string, hint: "Ex. : Au kilo, Sac de 25 kg" }
+      - { label: Unité de prix, name: par, widget: string, hint: "Ex. : kg, sac, pièce" }
+      - { label: Prix normal (FC), name: prix, widget: number, value_type: int, min: 0 }
+      - { label: Photo, name: photo, widget: image, required: false }
+      - { label: Description de la photo, name: alt, widget: string, required: false }
+      - { label: Description, name: description, widget: text }
+      - { label: En vente, name: disponible, widget: boolean, default: true, required: false, hint: "Décochez pour retirer le produit du site sans le supprimer." }
+      - { label: Ordre d'affichage, name: ordre, widget: number, value_type: int, default: 10, required: false }
+
   - name: annonces
     label: Annonces
     label_singular: annonce
@@ -153,3 +213,15 @@ collections:
         fields:
           - { label: Adresse du site, name: url_site, widget: string, hint: "Utilisée pour les liens de partage. À changer en https://secteurdeluilu.cd quand le domaine pointera vers Netlify." }
           - { label: Chaîne YouTube du secteur, name: chaine_youtube, widget: string, hint: "Lien du bouton « Toutes les vidéos »." }
+          - { label: E-mail de contact, name: email_contact, widget: string, hint: "Affiché en haut de page, dans le pied de page et dans la rubrique Contact." }
+          - { label: Remise boutique (%), name: remise_boutique, widget: number, value_type: int, min: 0, max: 90, default: 10, hint: "Mettre 0 pour ne pas afficher de remise." }
+          - { label: Frais de livraison (FC), name: frais_livraison, widget: number, value_type: int, min: 0, default: 5000 }
+          - label: Chiffres clés (bandeau de l'accueil)
+            name: chiffres
+            widget: list
+            summary: "{{fields.label}} : {{fields.nombre}} {{fields.unite}}"
+            fields:
+              - { label: Intitulé, name: label, widget: string }
+              - { label: Nombre, name: nombre, widget: number, value_type: int }
+              - { label: Unité, name: unite, widget: string, required: false }
+              - { label: C'est une année (pas d'animation ni d'espace), name: annee, widget: boolean, default: false, required: false }

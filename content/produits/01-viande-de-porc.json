@@ -1,0 +1,11 @@
+{
+  "name": "Viande de porc",
+  "unite": "Au kilo",
+  "par": "kg",
+  "prix": 15000,
+  "photo": "",
+  "alt": "",
+  "description": "Viande de porc fraîche, découpée et pesée à la commande.",
+  "disponible": true,
+  "ordre": 1
+}

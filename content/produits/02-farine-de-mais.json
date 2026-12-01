@@ -1,0 +1,11 @@
+{
+  "name": "Farine de maïs",
+  "unite": "Sac de 25 kg",
+  "par": "sac",
+  "prix": 45000,
+  "photo": "/assets/3f3a6a47b03bd2afa4f92cd2c2e99cc9.webp",
+  "alt": "Sac de farine de maïs « Made in Luilu »",
+  "description": "Farine « Made in Luilu », issue du projet agropastoral de Lengé.",
+  "disponible": true,
+  "ordre": 2
+}

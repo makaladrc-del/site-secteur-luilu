@@ -110,7 +110,7 @@ function fix(str) {
 }
 function patch(s, pairs) {
   for (const [a, b] of pairs) {
-    if (typeof a === 'string') { if (!s.includes(a)) throw new Error('Motif introuvable dans le gabarit : ' + a.slice(0, 80)); s = s.split(a).join(b); }
+    if (typeof a === 'string') { if (!s.includes(a)) throw new Error('Motif introuvable dans le gabarit : ' + a.slice(0, 80)); s = s.split(a).join(typeof b === 'function' ? b() : b); }
     else { if (!a.test(s)) throw new Error('Motif introuvable dans le gabarit : ' + a); s = s.replace(a, b); }
   }
   return s;
@@ -149,10 +149,24 @@ var pend = false, EV = [], comp, TPL, root;
 window.DCLogic = function (props) { this.props = props || {}; this.state = {}; };
 window.DCLogic.prototype.setState = function (o) { Object.assign(this.state, o); schedule(); };
 ${EXPAND}
+// Envoi des formulaires : enregistrement pour le tableau de bord (fonction « collecte ») + Netlify Forms (notification e-mail)
+function collecte(obj) {
+  try { return fetch('/.netlify/functions/collecte', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj) }).catch(function () {}); }
+  catch (e) { return Promise.resolve(); }
+}
 window.sendForm = function (name, data) {
-  var body = new URLSearchParams(Object.assign({ 'form-name': name }, data)).toString();
-  return fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body }).catch(function () {});
+  collecte(Object.assign({ type: name }, data));
+  var nf = Object.assign({ 'form-name': name }, data); delete nf.items;
+  return fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(nf).toString() }).catch(function () {});
 };
+// Mesure d'audience anonyme : ni cookie, ni adresse IP enregistrée ; une visite = un onglet ouvert
+(function () {
+  if (navigator.webdriver || /bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;
+  var nouvelle = true;
+  try { nouvelle = !sessionStorage.getItem('luilu-v'); sessionStorage.setItem('luilu-v', '1'); } catch (e) {}
+  var ref = ''; try { var h = new URL(document.referrer).hostname; if (h && h !== location.hostname) ref = h; } catch (e) {}
+  collecte({ type: 'visite', p: location.pathname, r: ref, n: nouvelle });
+})();
 function render() {
   pend = false; EV = [];
   var html = '<div id="root">' + __expand(TPL, comp.renderVals(), EV) + '</div>';
@@ -290,6 +304,41 @@ ${withForms ? FORMS : ''}
   const plural = (n, s, p) => n + ' ' + (n > 1 ? p : s);
   const AO_COUNT = [plural(AOS.length, 'avis', 'avis'), nb('TRAVAUX') && plural(nb('TRAVAUX'), 'travaux', 'travaux'), nb('FOURNITURES') && plural(nb('FOURNITURES'), 'fourniture', 'fournitures'), nb('SERVICES') && plural(nb('SERVICES'), 'service', 'services')].filter(Boolean).join(' · ');
 
+  // --- offres d'emploi ---
+  const jobs = readDir('emplois').sort(byDateDesc('date_publication'));
+  const EMPLOIS = [];
+  for (const j of jobs) {
+    j._page = 'emploi-' + j._file + '.html';
+    j._doc = j.document ? String(j.document).replace(/^\/+/, '') : '';
+    j._img = j.image ? await img(j.image) : 'assets/ff5f6f21a8144bd2ac4d94200e6dc0dd.webp';
+    EMPLOIS.push({ url: j._page, title: j.title || '', text: j.resume || '', pub: fmt(j.date_publication),
+      meta: [j.contrat, j.lieu].filter(Boolean).join(' · '), limite: isoOk(j.date_limite) ? j.date_limite.slice(0, 10) : '', limiteTxt: fmt(j.date_limite) });
+  }
+
+  // --- boutique ---
+  const num = (v, d) => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? n : d; };
+  const RATE = Math.min(num(R.remise_boutique, 10), 90) / 100;
+  const DELIVERY = num(R.frais_livraison, 5000);
+  const PRODUCTS = [];
+  for (const pr of readDir('produits').filter(x => x.disponible !== false).sort((a, b) => num(a.ordre, 99) - num(b.ordre, 99) || a._file.localeCompare(b._file))) {
+    const photo = pr.photo ? await img(pr.photo) : '';
+    PRODUCTS.push({ id: pr._file.replace(/[^a-z0-9-]/g, ''), name: pr.name || '', unit: pr.unite || '', per: pr.par || 'unité', price: num(pr.prix, 0),
+      kind: photo ? 'img' : 'none', img: photo, alt: pr.alt || pr.name || '', desc: pr.description || '' });
+  }
+  // catalogue lu par la fonction serveur qui enregistre les commandes (prix recalculés côté serveur)
+  const CAT = { rate: RATE, livraison: DELIVERY, produits: {} };
+  PRODUCTS.forEach(x => { CAT.produits[x.id] = { nom: x.name, unite: x.unit, prix: x.price }; });
+  fs.mkdirSync(path.join(ROOT, 'netlify', 'lib'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'netlify', 'lib', 'catalogue.json'), JSON.stringify(CAT, null, 1));
+
+  // --- compteurs des axes (nombre de réalisations par catégorie) et chiffres clés ---
+  const perCat = {};
+  ARTICLES.forEach(a => a.cats.forEach(c => { perCat[c] = (perCat[c] || 0) + 1; }));
+  const FACTS = Array.isArray(R.chiffres) && R.chiffres.length
+    ? R.chiffres.filter(c => c && c.label).map(c => ({ label: c.label, n: num(c.nombre, 0), u: c.unite || '', fixed: !!c.annee }))
+    : null;
+  const EMAIL = /^[^@\s<>"]+@[^@\s<>"]+\.[a-z]{2,}$/i.test(R.email_contact || '') ? R.email_contact : 'info@secteurdeluilu.cd';
+
   // --- page d'accueil ---
   const J = v => JSON.stringify(v, null, 1);
   let js = patch(mainP.js, [
@@ -298,6 +347,12 @@ ${withForms ? FORMS : ''}
     [/var VIDEOS = \[[\s\S]*?\n\];/, () => 'var VIDEOS = ' + J(VIDEOS) + ';'],
     [/var ANNONCES = \[[\s\S]*?\n\];/, () => 'var ANNONCES = ' + J(ANNONCES) + ';'],
     [/var AOS = \[[\s\S]*?\n\];/, () => 'var AOS = ' + J(AOS) + ';\nvar AO_COUNT = ' + JSON.stringify(AO_COUNT) + ';\nvar CHAINE = ' + JSON.stringify(safeUrl(R.chaine_youtube) || '#multimedia') + ';'],
+    [/var EMPLOIS = \[\];/, () => 'var EMPLOIS = ' + J(EMPLOIS) + ';'],
+    [/var PRODUCTS = \[[\s\S]*?\n\];/, () => 'var PRODUCTS = ' + J(PRODUCTS) + ';'],
+    ['var RATE = 0.10;', () => 'var RATE = ' + RATE + ';'],
+    ['var DELIVERY_FEE = 5000;', () => 'var DELIVERY_FEE = ' + DELIVERY + ';'],
+    [/(\{ key: '(\w+)', )count: '\d+', unit: '[^']*'/g, (m, a, k) => a + "count: '" + (perCat[k] || 0) + "', unit: '" + ((perCat[k] || 0) > 1 ? 'actions récentes' : 'action récente') + "'"],
+    [/var FACTS = \[[\s\S]*?\n\];/, m => FACTS ? 'var FACTS = ' + J(FACTS) + ';' : m],
     // compteurs : ~20 mises à jour au lieu de 60/s, plus léger sur les petits téléphones
     ['if (p < 1) self.raf = requestAnimationFrame(tick);', 'if (p < 1) self.raf = setTimeout(tick, 60);'],
     ['clearTimeout(this.timer); cancelAnimationFrame(this.raf);', 'clearTimeout(this.timer); clearTimeout(this.raf);'],
@@ -305,9 +360,9 @@ ${withForms ? FORMS : ''}
     ['self.setState({ cSent: true }); }', "{ sendForm('contact', { nom: st.cName, email: st.cMail, message: st.cMsg }); self.setState({ cSent: true }); } }"],
     ['self.setState({ sent: true }); },', "{ sendForm('newsletter', { email: st.email }); self.setState({ sent: true }); } },"],
     ["self.setState({ step: 'done', err: '', order: {\n          ref: 'LUILU-' + String(Date.now()).slice(-6),",
-     "var ref = 'LUILU-' + String(Date.now()).slice(-6);\n        sendForm('commande', { reference: ref, nom: st.oName, telephone: st.oPhone, reception: st.delivery ? 'Livraison à domicile' : 'Retrait au secteur', adresse: st.delivery ? st.oAddr : '', operateur: opName, numero_mobile_money: st.oMM, articles: lines.map(function (p) { return cart[p.id] + ' × ' + p.name + ' (' + p.unit + ')'; }).join(', '), total: FC(total) });\n        self.setState({ step: 'done', err: '', order: {\n          ref: ref,"]
+     "var ref = 'LUILU-' + String(Date.now()).slice(-6);\n        sendForm('commande', { items: JSON.stringify(lines.map(function (p) { return { id: p.id, qty: cart[p.id] }; })), reference: ref, nom: st.oName, telephone: st.oPhone, reception: st.delivery ? 'Livraison à domicile' : 'Retrait au secteur', adresse: st.delivery ? st.oAddr : '', operateur: opName, numero_mobile_money: st.oMM, articles: lines.map(function (p) { return cart[p.id] + ' × ' + p.name + ' (' + p.unit + ')'; }).join(', '), total: FC(total) });\n        self.setState({ step: 'done', err: '', order: {\n          ref: ref,"]
   ]);
-  console.log('index.html', page({ js: fix(js), body: fix(mainP.body), helmet: mainP.helmet }, 'index.html',
+  console.log('index.html', page({ js: fix(js), body: fix(mainP.body).split('info@secteurdeluilu.cd').join(esc(EMAIL)), helmet: mainP.helmet }, 'index.html',
     { title: 'Secteur de Luilu — Les réalisations du secteur, localité par localité',
       desc: 'Site officiel du Secteur de Luilu (Lualaba, RD Congo) : réalisations par localité, annonces, appels d’offres, boutique en ligne et reportages vidéo.',
       image: ARTICLES[0] ? absUrl(ARTICLES[0].img) : '' }, true));
@@ -315,7 +370,7 @@ ${withForms ? FORMS : ''}
   // --- pages réalisation ---
   const artP = parts('Article.dc.html');
   const artNav = [
-    ['var MNAV = [', "var HREF = { 'Accueil': 'index.html', 'Réalisations': 'index.html#realisations', 'Boutique': 'index.html#boutique', 'Vidéos': 'index.html#multimedia', 'Annonces': 'index.html#annonces', 'Appels d’offres': 'index.html#appels', 'Découvrir': 'index.html#decouvrir', 'À propos': 'index.html#histoire' };\nvar MNAV = ["],
+    ['var MNAV = [', "var HREF = { 'Accueil': 'index.html', 'Réalisations': 'index.html#realisations', 'Boutique': 'index.html#boutique', 'Vidéos': 'index.html#multimedia', 'Annonces': 'index.html#annonces', 'Appels d’offres': 'index.html#appels', 'Emplois': 'index.html#emplois', 'Découvrir': 'index.html#decouvrir', 'À propos': 'index.html#histoire' };\nvar MNAV = ["],
     ['return { label: l, dl:', 'return { href: HREF[l], label: l, dl:']
   ];
   const artBodyNav = [
@@ -326,46 +381,88 @@ ${withForms ? FORMS : ''}
     ['<a href="Main.dc.html" class="lnk" style="font-weight: 500; font-size: 15px"><svg class="arr"', '<a href="Main.dc.html#realisations" class="lnk" style="font-weight: 500; font-size: 15px"><svg class="arr"']
   ];
   const row = (k, v) => '<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-bottom: 1px solid rgba(31,27,22,.09)"><dt style="font-size: 13px; color: #766C60">' + tx(k) + '</dt><dd style="margin: 0; font-size: 15px">' + tx(v) + '</dd></div>';
+  // Gabarit « article » partagé par les réalisations et les offres d'emploi
+  function articlePage(o) {
+    const url = absUrl(o.file), enc = encodeURIComponent(url);
+    const words = String(o.corps || '').split(/\s+/).filter(Boolean).length;
+    const dl = o.rows.filter(x => x && x[0] && x[1]).map(x => row(x[0], x[1])).join('\n');
+    const metaTxt = [o.date, o.cat, o.extraMeta || ('Lecture ' + Math.max(1, Math.round(words / 200)) + ' min')].filter(Boolean).join(' · ');
+    let body = patch(artP.body, artBodyNav.concat([
+      ['<span style="color: #1F1B16">Éducation</span>\n</nav>', '<span style="color: #1F1B16">' + tx(o.cat) + '</span>\n</nav>'],
+      ['<span style="color: #1F1B16; font-weight: 500">Mwanfwe</span><span>· 10.09.2026 · Éducation · Lecture 2 min</span>',
+       (o.place ? '<span style="color: #1F1B16; font-weight: 500">' + tx(o.place) + '</span>' : '') + '<span>' + (o.place ? '· ' : '') + tx(metaTxt) + '</span>'],
+      [/<h1 class="serif" aria-label="[^"]*"/, () => '<h1 class="serif" aria-label="' + tx(o.title) + '"'],
+      [/(<p style="margin: 0; font-size: 19px; line-height: 1\.6; color: #5E554A">)[\s\S]*?(<\/p>)/, (m, x, y) => x + tx(o.chapo || '') + y],
+      [/<img class="settle" src="[^"]*" alt="[^"]*"/, () => '<img class="settle" src="' + esc(o.img) + '" alt="' + tx(o.alt) + '"'],
+      [/(<figcaption class="num"[^>]*>)[\s\S]*?(<\/figcaption>)/, (m, x, y) => x + tx(o.legende || '') + y],
+      [/(line-height: 1\.75">\n)[\s\S]*?(\n<\/div>\n<aside)/, (m, x, y) => x + markdown(o.corps) + y],
+      [/(<dl style="margin: 0; display: flex; flex-direction: column; border-top: 1px solid rgba\(31,27,22,\.09\)">\n)[\s\S]*?(\n<\/dl>)/, (m, x, y) => x + dl + y],
+      [/https:\/\/www\.facebook\.com\/sharer\/sharer\.php\?u=[^"]*/, () => 'https://www.facebook.com/sharer/sharer.php?u=' + enc],
+      [/https:\/\/wa\.me\/\?text=[^"]*/, () => 'https://wa.me/?text=' + enc],
+      ['>6 photos</span>', '>' + o.gal.length + ' photo' + (o.gal.length > 1 ? 's' : '') + '</span>'],
+      ['{{lbNum}} / 6</span>', '{{lbNum}} / ' + o.gal.length + '</span>']
+    ]));
+    if (o.crumb) body = patch(body, [
+      ['<a href="Main.dc.html#realisations" class="lnk" style="color: #5E554A">Réalisations</a>', '<a href="Main.dc.html#' + o.crumb.id + '" class="lnk" style="color: #5E554A">' + tx(o.crumb.label) + '</a>'],
+      ['<a href="Main.dc.html#realisations" class="lnk" style="font-weight: 500; font-size: 15px"><svg class="arr"', '<a href="Main.dc.html#' + o.crumb.id + '" class="lnk" style="font-weight: 500; font-size: 15px"><svg class="arr"'],
+      ['Retour au journal des réalisations', 'Retour aux ' + tx(o.crumb.label.toLowerCase())]
+    ]);
+    if (!o.gal.length) body = body.replace(/<!-- ============ GALERIE ============ -->[\s\S]*?(?=<!-- ============)/, '');
+    const ajs = patch(artP.js, artNav.concat([
+      [/var G = \[[\s\S]*?\];/, () => 'var G = ' + JSON.stringify(o.gal) + ';'],
+      [/var RELATED = \[[\s\S]*?\n\];/, () => 'var RELATED = ' + J(o.others) + ';'],
+      [/var TITLE = '[^']*';/, () => 'var TITLE = ' + JSON.stringify(o.title || '') + ';'],
+      ["' de la distribution de kits scolaires'", "' sur ' + n"],
+      [/navigator\.clipboard\.writeText\('[^']*'\)/, () => 'navigator.clipboard.writeText(' + JSON.stringify(url) + ')']
+    ]));
+    page({ js: fix(ajs), body: fix(body), helmet: artP.helmet }, o.file,
+      { title: o.title + ' — Secteur de Luilu', desc: o.chapo || '', image: absUrl(o.img), type: 'article' }, false);
+  }
+
   const redirects = [];
+  const relatedOf = a => ARTICLES.filter(x => x !== a).slice(0, 3).map(x => ({ cat: x.cat, place: x.place, date: x.date, img: x.img, alt: x.alt, title: x.title, url: x.url }));
   for (const r of reals.filter(x => x._page)) {
     const a = ARTICLES[reals.indexOf(r)];
     const gal = [];
     for (const g of (r.galerie || [])) { const s = await img(typeof g === 'string' ? g : (g && (g.photo || g.image))); if (s) gal.push(s); }
-    const url = absUrl(r._page), enc = encodeURIComponent(url);
-    const words = String(r.corps || '').split(/\s+/).filter(Boolean).length;
-    const others = ARTICLES.filter(x => x !== a).slice(0, 3).map(x => ({ cat: x.cat, place: x.place, date: x.date, img: x.img, alt: x.alt, title: x.title, url: x.url }));
-    const dl = [row('Date', longDate(r.date_evenement || r.date)), r.localite ? row('Lieu', r.localite) : ''].concat((r.infos || []).filter(i => i && i.label && i.valeur).map(i => row(i.label, i.valeur))).join('\n');
-    let body = patch(artP.body, artBodyNav.concat([
-      ['<span style="color: #1F1B16">Éducation</span>\n</nav>', '<span style="color: #1F1B16">' + tx(a.cat) + '</span>\n</nav>'],
-      ['<span style="color: #1F1B16; font-weight: 500">Mwanfwe</span><span>· 10.09.2026 · Éducation · Lecture 2 min</span>',
-       (a.place ? '<span style="color: #1F1B16; font-weight: 500">' + tx(a.place) + '</span>' : '') + '<span>' + (a.place ? '· ' : '') + tx(a.date + ' · ' + a.cat + ' · Lecture ' + Math.max(1, Math.round(words / 200)) + ' min') + '</span>'],
-      [/<h1 class="serif" aria-label="[^"]*"/, () => '<h1 class="serif" aria-label="' + tx(r.title) + '"'],
-      [/(<p style="margin: 0; font-size: 19px; line-height: 1\.6; color: #5E554A">)[\s\S]*?(<\/p>)/, (m, x, y) => x + tx(r.chapo || r.resume || '') + y],
-      [/<img class="settle" src="[^"]*" alt="[^"]*"/, () => '<img class="settle" src="' + esc(a.img) + '" alt="' + tx(a.alt) + '"'],
-      [/(<figcaption class="num"[^>]*>)[\s\S]*?(<\/figcaption>)/, (m, x, y) => x + tx(r.legende || [r.localite, fmt(r.date_evenement || r.date)].filter(Boolean).join(', ')) + y],
-      [/(line-height: 1\.75">\n)[\s\S]*?(\n<\/div>\n<aside)/, (m, x, y) => x + markdown(r.corps) + y],
-      [/(<dl style="margin: 0; display: flex; flex-direction: column; border-top: 1px solid rgba\(31,27,22,\.09\)">\n)[\s\S]*?(\n<\/dl>)/, (m, x, y) => x + dl + y],
-      [/https:\/\/www\.facebook\.com\/sharer\/sharer\.php\?u=[^"]*/, () => 'https://www.facebook.com/sharer/sharer.php?u=' + enc],
-      [/https:\/\/wa\.me\/\?text=[^"]*/, () => 'https://wa.me/?text=' + enc],
-      ['>6 photos</span>', '>' + gal.length + ' photo' + (gal.length > 1 ? 's' : '') + '</span>'],
-      ['{{lbNum}} / 6</span>', '{{lbNum}} / ' + gal.length + '</span>']
-    ]));
-    if (!gal.length) body = body.replace(/<!-- ============ GALERIE ============ -->[\s\S]*?(?=<!-- ============)/, '');
-    let ajs = patch(artP.js, artNav.concat([
-      [/var G = \[[\s\S]*?\];/, () => 'var G = ' + JSON.stringify(gal) + ';'],
-      [/var RELATED = \[[\s\S]*?\n\];/, () => 'var RELATED = ' + J(others) + ';'],
-      [/var TITLE = '[^']*';/, () => 'var TITLE = ' + JSON.stringify(r.title || '') + ';'],
-      ["' de la distribution de kits scolaires'", "' sur ' + n"],
-      [/navigator\.clipboard\.writeText\('[^']*'\)/, () => 'navigator.clipboard.writeText(' + JSON.stringify(url) + ')']
-    ]));
-    page({ js: fix(ajs), body: fix(body), helmet: artP.helmet }, r._page,
-      { title: r.title + ' — Secteur de Luilu', desc: r.chapo || r.resume || '', image: absUrl(a.img), type: 'article' }, false);
+    articlePage({ file: r._page, title: r.title || '', cat: a.cat, place: a.place, date: a.date, img: a.img, alt: a.alt,
+      chapo: r.chapo || r.resume || '', legende: r.legende || [r.localite, fmt(r.date_evenement || r.date)].filter(Boolean).join(', '),
+      corps: r.corps, gal, others: relatedOf(a),
+      rows: [['Date', longDate(r.date_evenement || r.date)], ['Lieu', r.localite]].concat((r.infos || []).filter(i => i && i.label && i.valeur).map(i => [i.label, i.valeur])) });
     if (/mwanfwe-kabange-et-kasola/.test(r._file)) redirects.push('/article.html  /' + r._page + '  301');
   }
+
+  // --- pages offre d'emploi ---
+  for (const j of jobs) {
+    let corps = String(j.corps || '').trim();
+    const post = [];
+    if (j.comment_postuler) post.push(String(j.comment_postuler).trim());
+    if (j.email_candidature) post.push('Envoyez votre candidature à [' + j.email_candidature + '](mailto:' + j.email_candidature + ').');
+    if (j._doc) post.push('[Télécharger la fiche de poste (PDF)](/' + j._doc + ')');
+    if (post.length) corps += (corps ? '\n\n' : '') + '## Comment postuler\n\n' + post.join('\n\n');
+    articlePage({ file: j._page, title: j.title || '', cat: 'Offre d’emploi', place: j.lieu || '', date: fmt(j.date_publication), img: j._img, alt: j.title || '',
+      chapo: j.resume || '', legende: [j.contrat, j.lieu].filter(Boolean).join(' · '), corps, gal: [], others: relatedOf(null),
+      extraMeta: j.contrat || '', crumb: { id: 'emplois', label: 'Offres d’emploi' },
+      rows: [['Référence', j.reference], ['Type de contrat', j.contrat], ['Lieu', j.lieu], ['Publiée le', longDate(j.date_publication)],
+        ['Date limite', j.date_limite ? longDate(j.date_limite) : 'Jusqu’à ce que le poste soit pourvu']] });
+  }
+  // résumé du contenu pour le tableau de bord
+  const today = new Date().toISOString().slice(0, 10);
+  fs.writeFileSync(path.join(OUT, 'admin', 'contenu.json'), JSON.stringify({
+    genere: new Date().toISOString(),
+    realisations: ARTICLES.length, videos: VIDEOS.length, annonces: ANNONCES.length,
+    appels: AOS.length, appelsOuverts: AOS.filter(o => !o.limite || o.limite >= today).length,
+    emplois: EMPLOIS.length, emploisOuverts: EMPLOIS.filter(o => !o.limite || o.limite >= today).length,
+    produits: PRODUCTS.length, remise: RATE, livraison: DELIVERY,
+    pages: Object.assign({ '/': 'Accueil' },
+      Object.fromEntries(reals.filter(x => x._page).map(x => ['/' + x._page.replace(/\.html$/, ''), x.title || x._page])),
+      Object.fromEntries(jobs.map(x => ['/' + x._page.replace(/\.html$/, ''), 'Emploi : ' + (x.title || x._page)]))),
+    derniere: ARTICLES[0] ? { titre: ARTICLES[0].title, date: ARTICLES[0].date, url: '/' + ARTICLES[0].url.replace(/^\/+/, '') } : null
+  }));
   fs.writeFileSync(path.join(OUT, '_redirects'), redirects.join('\n') + '\n');
 
   // les originaux envoyés via l'admin qui ont été convertis en WebP ne sont pas publiés en double
   for (const [rel, out] of done) if (out !== rel) fs.rmSync(path.join(OUT, rel), { force: true });
 
-  console.log('Réalisations : ' + ARTICLES.length + ' (' + reals.filter(x => x._page).length + ' page(s) détaillée(s)) · vidéos : ' + VIDEOS.length + ' · annonces : ' + ANNONCES.length + ' · appels d’offres : ' + AOS.length);
+  console.log('Réalisations : ' + ARTICLES.length + ' (' + reals.filter(x => x._page).length + ' page(s) détaillée(s)) · vidéos : ' + VIDEOS.length + ' · annonces : ' + ANNONCES.length + ' · appels d’offres : ' + AOS.length + ' · emplois : ' + EMPLOIS.length + ' · produits : ' + PRODUCTS.length);
 })().catch(e => { console.error(e); process.exit(1); });

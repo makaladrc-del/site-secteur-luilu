@@ -96,7 +96,7 @@ input:focus,textarea:focus{outline:none;border-color:#0000FD !important;box-shad
 <div style="max-width: 1320px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px">
 <span>Province du Lualaba<span class="hide-sm"> · Territoire de Mutshatsha · RD Congo</span></span>
 <div style="display: flex; align-items: center; gap: 20px">
-<a href="#boutique" onClick="{{goShop}}" class="lnk" style="color: #EFE9DE">Boutique en ligne : <span style="color: #FF8A80; font-weight: 500">−10 %</span> sur vos achats</a>
+<a href="#boutique" onClick="{{goShop}}" class="lnk" style="color: #EFE9DE">Boutique en ligne : <span style="color: #FF8A80; font-weight: 500">{{remiseTxt}}</span> sur vos achats</a>
 <a href="mailto:info@secteurdeluilu.cd" class="lnk hide-md" style="color: #AAA398">info@secteurdeluilu.cd</a>
 </div>
 </div>
@@ -195,7 +195,7 @@ Menu
 <button type="button" class="ibtn" aria-label="Fermer le panier" onClick="{{closeCart}}" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); background: transparent; color: #1F1B16; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 
-<p style="margin: 16px 24px 0; font-size: 14px; color: #5E554A"><span style="color: #C40000; font-weight: 500">−10 %</span> appliqué sur tous les achats faits sur le site</p>
+<p style="margin: 16px 24px 0; font-size: 14px; color: #5E554A"><span style="color: #C40000; font-weight: 500">{{remiseTxt}}</span> appliqué sur tous les achats faits sur le site</p>
 
 <sc-if value="{{stepCartEmpty}}" hint-placeholder-val="{{ false }}">
 <div style="padding: 48px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
@@ -241,7 +241,7 @@ Menu
 
 <div class="num" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; background: #FDFBF7; border: 1px solid rgba(31,27,22,.09); font-size: 14px">
 <div style="display: flex; justify-content: space-between; gap: 12px; color: #5E554A"><span>Sous-total au prix normal</span><s>{{subOld}}</s></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; color: #C40000"><span>Réduction en ligne −10 %</span><span>− {{discount}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; color: #C40000"><span>Réduction en ligne {{remiseTxt}}</span><span>− {{discount}}</span></div>
 <div style="display: flex; justify-content: space-between; gap: 12px; color: #5E554A"><span>{{shipLabel}}</span><span>{{shipCost}}</span></div>
 <div style="height: 1px; background: rgba(31,27,22,.09); margin: 4px 0"></div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 15px; font-weight: 500">Total à payer</span><span style="font-size: 22px; font-weight: 500">{{total}}</span></div>
@@ -295,7 +295,7 @@ Menu
 </div>
 <div class="num" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; background: #FDFBF7; border: 1px solid rgba(31,27,22,.09); font-size: 14px">
 <div style="display: flex; justify-content: space-between; gap: 12px; color: #5E554A"><span>Sous-total au prix normal</span><s>{{subOld}}</s></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; color: #C40000"><span>Réduction en ligne −10 %</span><span>− {{discount}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; color: #C40000"><span>Réduction en ligne {{remiseTxt}}</span><span>− {{discount}}</span></div>
 <div style="display: flex; justify-content: space-between; gap: 12px; color: #5E554A"><span>{{shipLabel}}</span><span>{{shipCost}}</span></div>
 <div style="height: 1px; background: rgba(31,27,22,.09); margin: 4px 0"></div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 15px; font-weight: 500">Total à payer</span><span style="font-size: 22px; font-weight: 500">{{total}}</span></div>
@@ -377,7 +377,7 @@ Regarder les reportages</a>
 <a class="ql" href="#appels" onClick="{{goAppels}}" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 24px 24px 0; text-decoration: none; color: #FFFFFF">
 <span style="display: flex; flex-direction: column; gap: 4px"><span class="num" style="font-size: 13px; color: #AAA398">Marchés publics · 6 avis</span><span style="font-size: 17px; font-weight: 500">Appels d’offres</span></span><span class="carr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a>
 <a class="ql" href="#boutique" onClick="{{goShop}}" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px; box-shadow: inset 1px 0 0 rgba(239,233,222,.1); text-decoration: none; color: #FFFFFF">
-<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #AAA398">Boutique en ligne · Mobile Money</span><span style="font-size: 17px; font-weight: 500"><span style="color: #FF8A80">−10 %</span> sur vos achats</span></span><span class="carr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #AAA398">Boutique en ligne · Mobile Money</span><span style="font-size: 17px; font-weight: 500"><span style="color: #FF8A80">{{remiseTxt}}</span> sur vos achats</span></span><span class="carr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a>
 <a class="ql" href="#multimedia" onClick="{{goMedia}}" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px; box-shadow: inset 1px 0 0 rgba(239,233,222,.1); text-decoration: none; color: #FFFFFF">
 <span style="display: flex; flex-direction: column; gap: 4px"><span class="num" style="font-size: 13px; color: #AAA398">Multimédia · 7 vidéos</span><span style="font-size: 17px; font-weight: 500">Reportages sur le terrain</span></span><span class="carr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a>
 </div>
@@ -500,7 +500,7 @@ Regarder les reportages</a>
 <div class="stack st" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
 <h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.01em">Les produits du secteur, payés par Mobile Money</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5E554A">Commandez en ligne, retirez gratuitement au siège ou faites-vous livrer. <span style="color: #C40000; font-weight: 500">−10 %</span> sur tous les achats faits sur le site.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5E554A">Commandez en ligne, retirez gratuitement au siège ou faites-vous livrer.<sc-if value="{{hasRemise}}" hint-placeholder-val="{{ true }}"> <span style="color: #C40000; font-weight: 500">{{remiseTxt}}</span> sur tous les achats faits sur le site.</sc-if></p>
 </div>
 <button type="button" class="btns num" onClick="{{openCart}}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid rgba(31,27,22,.16); background: transparent; color: #1F1B16; font-family: inherit; font-weight: 500; font-size: 15px; cursor: pointer; white-space: nowrap">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
@@ -664,6 +664,36 @@ Panier · {{cartCount}}</button>
 <li style="display: flex; gap: 16px; align-items: baseline"><span class="num serif" style="font-size: 28px; color: #766C60">2</span><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 500">Préparer l’offre</span><span style="font-size: 14px; line-height: 1.55; color: #5E554A">Conformément aux spécifications techniques de l’avis</span></span></li>
 <li style="display: flex; gap: 16px; align-items: baseline"><span class="num serif" style="font-size: 28px; color: #766C60">3</span><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 500">Déposer sous pli fermé</span><span style="font-size: 14px; line-height: 1.55; color: #5E554A">N° 03, av. Mwimbi, Q/ Kasania</span></span></li>
 </ol>
+</div>
+</section>
+
+<!-- ============ OFFRES D'EMPLOI ============ -->
+<section id="emplois" style="scroll-margin-top: 72px">
+<div class="stack rv {{rv.emplois}}" style="max-width: 1320px; margin: 0 auto; padding: 96px 24px; display: flex; gap: 48px; align-items: flex-start">
+<div class="st" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; max-width: 400px">
+<span style="font-size: 14px; color: #5E554A">Recrutement</span>
+<h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.01em">Offres d’emploi</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5E554A">Postes, stages et missions ouverts par l’administration du secteur et ses projets.</p>
+<span class="num" style="font-size: 14px; color: #766C60; padding-top: 8px">{{emploisCount}}</span>
+</div>
+<div style="flex: 2 1 0; min-width: 0; width: 100%; border-top: 1px solid rgba(31,27,22,.09)">
+<sc-if value="{{hasEmplois}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{emplois}}" as="j" hint-placeholder-count="3">
+<a class="card-h arow st" href="{{j.url}}" style="transition-delay: {{j.dl}}; display: grid; grid-template-columns: 112px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid rgba(31,27,22,.09); text-decoration: none; color: #1F1B16">
+<span class="num" style="font-size: 14px; color: #5E554A; padding-top: 4px">{{j.pub}}</span>
+<span style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<span style="font-size: 13px; color: #766C60">{{j.meta}}</span>
+<span class="serif ttl-h" style="font-size: 21px; line-height: 1.3">{{j.title}}</span>
+<span style="font-size: 14px; line-height: 1.55; color: #5E554A">{{j.text}}</span>
+<sc-if value="{{j.deadline}}" hint-placeholder-val="{{ false }}"><span class="num" style="font-size: 13px; font-weight: 500; color: {{j.dlColor}}">{{j.deadline}}</span></sc-if>
+</span>
+</a>
+</sc-for>
+</sc-if>
+<sc-if value="{{noEmplois}}" hint-placeholder-val="{{ false }}">
+<p class="st" style="margin: 0; padding: 24px 0; border-bottom: 1px solid rgba(31,27,22,.09); font-size: 15px; line-height: 1.6; color: #5E554A">Aucune offre ouverte pour le moment. Les prochaines offres seront publiées ici.</p>
+</sc-if>
+</div>
 </div>
 </section>
 
@@ -923,7 +953,7 @@ function letters(t, start) {
     return { l: w.split('').map(function (c) { var d = (start || 120) + Math.min(k++ * 16, 900); return { c: c, dl: d + 'ms' }; }) };
   });
 }
-var RV = ['bref', 'realisations', 'rentree', 'axes', 'boutique', 'multimedia', 'annonces', 'appels', 'photo', 'decouvrir', 'histoire', 'contact'];
+var RV = ['bref', 'realisations', 'rentree', 'axes', 'boutique', 'multimedia', 'annonces', 'appels', 'emplois', 'photo', 'decouvrir', 'histoire', 'contact'];
 var HEADLINE = 'Les réalisations du secteur, localité par localité';
 var FACTS = [
   { label: 'Superficie', n: 3871, u: 'km²' }, { label: 'Groupements', n: 4, u: '' }, { label: 'Pont sur le Lualaba', n: 710, u: 'm' },
@@ -931,7 +961,7 @@ var FACTS = [
 ];
 var NAV = [
   { id: 'top', label: 'Accueil' }, { id: 'realisations', label: 'Réalisations' }, { id: 'boutique', label: 'Boutique' }, { id: 'multimedia', label: 'Vidéos' },
-  { id: 'annonces', label: 'Annonces' }, { id: 'appels', label: 'Appels d’offres' }, { id: 'decouvrir', label: 'Découvrir' },
+  { id: 'annonces', label: 'Annonces' }, { id: 'appels', label: 'Appels d’offres' }, { id: 'emplois', label: 'Emplois' }, { id: 'decouvrir', label: 'Découvrir' },
   { id: 'histoire', label: 'À propos' }, { id: 'contact', label: 'Contact' }
 ];
 var PLACES = ['Mwanfwe', 'Mpwene', 'Mwilu', 'Kabange', 'Kasola', 'Disombo', 'Mulomba', 'Kawama', 'Kisenda', 'Mwanza-Mpango', 'Golf Plateau', 'Musompo', 'Lupundu', 'Lualaba Gare', 'Mupanja', 'Joli-Site', 'Lengé'];
@@ -972,6 +1002,7 @@ var AOS = [
   { type: 'SERVICES', ref: 'AAO-047-PS-CGPMP-SL-025', url: AO + 'entretien-des-outils-informatiques-des-bureaux-du-secteur-de-luilu/',
     title: 'Entretien des outils informatiques des bureaux du secteur', text: 'Maintenance du matériel informatique des bureaux, selon les termes de référence.' }
 ];
+var EMPLOIS = [];
 var AO_LABEL = { 'FOURNITURES': 'Fournitures', 'TRAVAUX': 'Travaux', 'SERVICES': 'Services' };
 var AO_TYPES = [{ key: 'all', label: 'Tous les avis' }, { key: 'TRAVAUX', label: 'Travaux' }, { key: 'FOURNITURES', label: 'Fournitures' }, { key: 'SERVICES', label: 'Services' }];
 var AXES = [
@@ -1368,6 +1399,13 @@ class Component extends DCLogic {
       loadMore: function () { self.setState({ shown: st.shown + 4 }); },
       axes: axes, feats: feats, vids: vids, chaine: CHAINE, aoCount: AO_COUNT,
       annonces: ANNONCES.map(function (n, i) { return Object.assign({}, n, { dl: dl(i) }); }), aoTypes: aoTypes, aos: aos,
+      emplois: EMPLOIS.map(function (j, i) {
+        var lim = j.limite ? new Date(j.limite + 'T23:59:59') : null, past = !!(lim && lim < new Date());
+        return Object.assign({}, j, { dl: dl(i), deadline: lim ? (past ? 'Clôturé le ' : 'Date limite : ') + j.limiteTxt : '', dlColor: past ? '#766C60' : '#C40000' });
+      }),
+      hasEmplois: EMPLOIS.length > 0, noEmplois: EMPLOIS.length === 0,
+      emploisCount: EMPLOIS.length ? EMPLOIS.length + (EMPLOIS.length > 1 ? ' offres publiées' : ' offre publiée') : '',
+      hasRemise: RATE > 0, remiseTxt: '−' + Math.round(RATE * 100) + ' %',
       tabs: tabs, panels: panels, timeline: timeline,
       email: st.email, sent: st.sent, notSent: !st.sent,
       onEmail: function (e) { self.setState({ email: e.target.value }); },

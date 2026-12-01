@@ -1,0 +1,11 @@
+{
+  "name": "Poisson frais",
+  "unite": "Au kilo",
+  "par": "kg",
+  "prix": 18000,
+  "photo": "",
+  "alt": "",
+  "description": "Poisson frais, nettoyé à la demande et conservé au froid.",
+  "disponible": true,
+  "ordre": 3
+}

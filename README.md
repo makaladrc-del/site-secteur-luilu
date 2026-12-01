@@ -11,10 +11,21 @@ Chaque publication enregistre un fichier dans ce dépôt GitHub. Netlify reconst
 | Vidéos | titre, lien YouTube, date, résumé, couverture (facultative) | carte avec couverture, titre et résumé ; le clic ouvre YouTube. Sans couverture, la miniature YouTube est reprise automatiquement |
 | Appels d'offres | référence, nature, objet, résumé, date de publication, date limite, PDF | liste filtrable ; date limite en rouge, puis « Clôturé le … » une fois passée |
 | Annonces | titre, date, rubrique, texte court, lien | liste des annonces |
-| Réglages | adresse du site, lien de la chaîne YouTube | liens de partage, bouton « Toutes les vidéos » |
+| Offres d'emploi | intitulé, contrat, lieu, dates, description, comment postuler, PDF | rubrique « Offres d'emploi » + page `emploi-….html` par offre |
+| Boutique | produits, prix normal, photo, en vente oui/non | cartes produits ; prix recalculés côté serveur à chaque commande |
+| Réglages | adresse du site, chaîne YouTube, e-mail de contact, remise boutique, frais de livraison, chiffres clés | liens de partage, contact, boutique, bandeau de chiffres |
 
 Les photos envoyées sont redimensionnées (1 800 px maximum) et converties en WebP pendant la construction.
 Décocher « Publié sur le site » retire un élément sans le supprimer.
+
+## Tableau de bord (`/admin/tableau-de-bord/`)
+
+Réservé aux comptes Netlify Identity. Il affiche :
+- les visites et pages vues par jour (mesure anonyme, sans cookie, robots exclus), les pages les plus vues et les sites d'origine ;
+- les commandes de la boutique, avec changement de statut (nouvelle, confirmée, payée, livrée, annulée) et export CSV ;
+- les messages du formulaire de contact (case « Traité ») et les abonnés à la lettre (export CSV).
+
+Les données sont enregistrées par la fonction `netlify/functions/collecte.js` dans Netlify Blobs ; la fonction `admin.js` les sert au tableau de bord après vérification du compte. Netlify Forms reste actif pour les notifications par e-mail.
 
 ## Mise en service (une seule fois)
 
