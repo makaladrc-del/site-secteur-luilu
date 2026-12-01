@@ -132,6 +132,7 @@
     var kpi = function (v, l) { return h('div', { class: 'kpi' }, [h('span', { class: 'v num', text: v }), h('span', { class: 'l', text: l })]); };
 
     var links = [
+      ['/admin/#/collections/reglages/entries/accueil', 'Bandeau d’accueil', 'Photo, titre et texte de la première section'],
       ['/admin/#/collections/realisations/new', 'Nouvelle réalisation', N(c.realisations) + ' publiées'],
       ['/admin/#/collections/videos/new', 'Nouvelle vidéo', N(c.videos) + ' publiées'],
       ['/admin/#/collections/appels/new', 'Nouvel appel d’offres', N(c.appelsOuverts) + ' ouvert(s) sur ' + N(c.appels)],

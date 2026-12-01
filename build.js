@@ -339,6 +339,19 @@ ${withForms ? FORMS : ''}
     : null;
   const EMAIL = /^[^@\s<>"]+@[^@\s<>"]+\.[a-z]{2,}$/i.test(R.email_contact || '') ? R.email_contact : 'info@secteurdeluilu.cd';
 
+  // --- première section (bandeau d'accueil) ---
+  const ACC = fs.existsSync(path.join(CONTENT, 'accueil.json')) ? JSON.parse(fs.readFileSync(path.join(CONTENT, 'accueil.json'), 'utf8')) : {};
+  const t = (v, d, max) => { const x = String(v == null ? '' : v).trim().slice(0, max); return x || d; };
+  const HERO_TXT = {
+    surtitre: t(ACC.surtitre, 'Secteur de Luilu · Lualaba', 80),
+    titre: t(ACC.titre, 'Les réalisations du secteur, localité par localité', 90),
+    texte: t(ACC.texte, '', 320),
+    bouton1: t(ACC.bouton1, 'Voir les réalisations', 40),
+    bouton2: t(ACC.bouton2, 'Regarder les reportages', 40),
+    photo: ACC.mode_photo === 'photo' && ACC.photo ? await img(ACC.photo) : '',
+    cadrage: t(ACC.cadrage, 'center', 20)
+  };
+
   // --- page d'accueil ---
   const J = v => JSON.stringify(v, null, 1);
   let js = patch(mainP.js, [
@@ -347,6 +360,7 @@ ${withForms ? FORMS : ''}
     [/var VIDEOS = \[[\s\S]*?\n\];/, () => 'var VIDEOS = ' + J(VIDEOS) + ';'],
     [/var ANNONCES = \[[\s\S]*?\n\];/, () => 'var ANNONCES = ' + J(ANNONCES) + ';'],
     [/var AOS = \[[\s\S]*?\n\];/, () => 'var AOS = ' + J(AOS) + ';\nvar AO_COUNT = ' + JSON.stringify(AO_COUNT) + ';\nvar CHAINE = ' + JSON.stringify(safeUrl(R.chaine_youtube) || '#multimedia') + ';'],
+    [/var HERO_TXT = \{[\s\S]*?\};\n/, () => 'var HERO_TXT = ' + JSON.stringify(HERO_TXT) + ';\n'],
     [/var EMPLOIS = \[\];/, () => 'var EMPLOIS = ' + J(EMPLOIS) + ';'],
     [/var PRODUCTS = \[[\s\S]*?\n\];/, () => 'var PRODUCTS = ' + J(PRODUCTS) + ';'],
     ['var RATE = 0.10;', () => 'var RATE = ' + RATE + ';'],

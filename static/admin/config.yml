@@ -207,6 +207,27 @@ collections:
     label: Réglages
     editor: { preview: false }
     files:
+      - label: Accueil — bandeau principal
+        name: accueil
+        file: content/accueil.json
+        description: "La première section du site : surtitre, grand titre, texte d'introduction, boutons et photo de fond."
+        fields:
+          - { label: Surtitre, name: surtitre, widget: string, hint: "Petite ligne au-dessus du titre. Ex. : Secteur de Luilu · Lualaba" }
+          - { label: Grand titre, name: titre, widget: string, hint: "Une phrase courte (90 caractères au plus) ; elle s'affiche mot par mot." }
+          - { label: Texte d'introduction, name: texte, widget: text, required: false, hint: "Deux ou trois phrases (320 caractères au plus)." }
+          - { label: Texte du bouton bleu, name: bouton1, widget: string, default: "Voir les réalisations" }
+          - { label: Texte du second lien, name: bouton2, widget: string, default: "Regarder les reportages" }
+          - label: Photo de fond
+            name: mode_photo
+            widget: select
+            default: carrousel
+            options:
+              - { label: "Photos des réalisations « À la une » (défilent automatiquement)", value: carrousel }
+              - { label: "Une photo fixe choisie ci-dessous", value: photo }
+            hint: "Pour changer les photos qui défilent, cochez « À la une » sur 4 réalisations au plus."
+          - { label: Photo fixe, name: photo, widget: image, required: false, hint: "Utilisée seulement si « Une photo fixe » est choisi. Photo horizontale, grande et nette." }
+          - { label: Cadrage de la photo fixe, name: cadrage, widget: select, default: center, required: false,
+              options: [ { label: Centre, value: center }, { label: Haut, value: "center 20%" }, { label: Un peu plus haut, value: "center 35%" }, { label: Bas, value: "center 80%" } ] }
       - label: Réglages du site
         name: site
         file: content/reglages.json

@@ -333,21 +333,21 @@ Panier · {{cartCount}} · {{total}}
 <section id="top" onMouseEnter="{{pause}}" onMouseLeave="{{resume}}" role="region" aria-roledescription="carrousel" aria-label="Réalisations à la une" style="position: relative; min-height: clamp(600px, calc(100vh - 110px), 820px); background: #141210; color: #FFFFFF; overflow: hidden; display: flex">
 <div aria-hidden="true" style="position: absolute; inset: 0">
 <sc-for list="{{slides}}" as="s" hint-placeholder-count="4">
-<img class="kb" src="{{s.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{s.op}}; visibility: {{s.vis}}; transform: {{s.tf}}">
+<img class="kb" src="{{s.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{s.pos}}; opacity: {{s.op}}; visibility: {{s.vis}}; transform: {{s.tf}}">
 </sc-for>
 <div class="veil" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,18,16,.88) 0%, rgba(20,18,16,.6) 42%, rgba(20,18,16,.06) 80%)"></div>
 <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20,18,16,.88) 0%, rgba(20,18,16,0) 44%)"></div>
 </div>
 <div class="{{heroPz}}" style="position: relative; z-index: 1; width: 100%; max-width: 1320px; margin: 0 auto; padding: 72px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 48px">
 <div class="enter" style="display: flex; flex-direction: column; gap: 20px; max-width: 940px">
-<span style="font-size: 14px; color: rgba(255,255,255,.78)">Secteur de Luilu · Lualaba</span>
-<h1 class="serif" aria-label="Les réalisations du secteur, localité par localité" style="margin: 0; font-size: clamp(42px, 5.4vw, 78px); line-height: 1.02; letter-spacing: -0.035em; color: #FFFFFF; max-width: 15ch"><sc-for list="{{heroWords}}" as="hw" hint-placeholder-count="7"><span class="w" aria-hidden="true" style="animation-delay: {{hw.dl}}">{{hw.t}}</span> </sc-for></h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,.84); max-width: 36rem">Écoles équipées, quartiers assainis, agriculture relancée. L’administration du Secteur de Luilu rend compte de ses actions aux habitants des quatre groupements.</p>
+<span style="font-size: 14px; color: rgba(255,255,255,.78)">{{heroKicker}}</span>
+<h1 class="serif" aria-label="{{heroTitle}}" style="margin: 0; font-size: clamp(42px, 5.4vw, 78px); line-height: 1.02; letter-spacing: -0.035em; color: #FFFFFF; max-width: 15ch"><sc-for list="{{heroWords}}" as="hw" hint-placeholder-count="7"><span class="w" aria-hidden="true" style="animation-delay: {{hw.dl}}">{{hw.t}}</span> </sc-for></h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,.84); max-width: 36rem">{{heroText}}</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 8px">
-<a class="btnp" href="#realisations" onClick="{{goReal}}" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 8px; background: #0000FD; color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 15px">Voir les réalisations <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+<a class="btnp" href="#realisations" onClick="{{goReal}}" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 8px; background: #0000FD; color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 15px">{{heroBtn1}} <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
 <a class="lnk" href="#multimedia" onClick="{{goMedia}}" style="display: inline-flex; align-items: center; gap: 8px; color: #FFFFFF; font-weight: 500; font-size: 15px">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5v7l6-3.5z"></path></svg>
-Regarder les reportages</a>
+{{heroBtn2}}</a>
 </div>
 </div>
 <div class="stack" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 64px">
@@ -954,7 +954,10 @@ function letters(t, start) {
   });
 }
 var RV = ['bref', 'realisations', 'rentree', 'axes', 'boutique', 'multimedia', 'annonces', 'appels', 'emplois', 'photo', 'decouvrir', 'histoire', 'contact'];
-var HEADLINE = 'Les réalisations du secteur, localité par localité';
+var HERO_TXT = { surtitre: 'Secteur de Luilu · Lualaba', titre: 'Les réalisations du secteur, localité par localité',
+  texte: 'Écoles équipées, quartiers assainis, agriculture relancée. L’administration du Secteur de Luilu rend compte de ses actions aux habitants des quatre groupements.',
+  bouton1: 'Voir les réalisations', bouton2: 'Regarder les reportages', photo: '', cadrage: 'center' };
+var HEADLINE = HERO_TXT.titre;
 var FACTS = [
   { label: 'Superficie', n: 3871, u: 'km²' }, { label: 'Groupements', n: 4, u: '' }, { label: 'Pont sur le Lualaba', n: 710, u: 'm' },
   { label: 'Terres agricoles ajoutées', n: 500, u: 'ha' }, { label: 'Création du secteur', n: 1943, u: '', fixed: true }
@@ -1165,7 +1168,7 @@ class Component extends DCLogic {
 
     var slides = HERO.map(function (idx, i) {
       var a = ARTICLES[idx]; var on = i === st.slide;
-      return { title: a.title, cat: a.cat, date: a.date, place: a.place, url: a.url, img: a.img, alt: a.alt,
+      return { title: a.title, cat: a.cat, date: a.date, place: a.place, url: a.url, img: HERO_TXT.photo || a.img, pos: HERO_TXT.photo ? HERO_TXT.cadrage : (a.pos || 'center'), alt: a.alt,
         op: on ? 1 : 0, vis: on ? 'visible' : 'hidden', hidden: on ? 'false' : 'true', tab: on ? '0' : '-1',
         tf: on && !self.still ? 'scale(1.06)' : 'scale(1)', sel: on ? 'true' : 'false', n: '0' + (i + 1),
         on: on ? 'on' : '', words: letters(a.title, 200),
@@ -1369,6 +1372,7 @@ class Component extends DCLogic {
       clearQ: function () { self.setState({ q: '' }); },
       doSearch: function (e) { e.preventDefault(); self.setState({ filter: 'all', shown: 10 }); self.go('realisations'); },
       slides: slides, heroPz: st.hp ? 'pz' : '',
+      heroKicker: HERO_TXT.surtitre, heroTitle: HEADLINE, heroText: HERO_TXT.texte, heroBtn1: HERO_TXT.bouton1, heroBtn2: HERO_TXT.bouton2,
       heroWords: HEADLINE.split(' ').map(function (w, i) { return { t: w, dl: (120 + i * 70) + 'ms' }; }),
       pause: function () {
         if (st.hp) return;
