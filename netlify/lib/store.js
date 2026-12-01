@@ -35,13 +35,14 @@ function localStore(name) {
       const keys = fs.readdirSync(dir).map(decodeURIComponent).filter(k => !opts.prefix || k.startsWith(opts.prefix));
       return { blobs: keys.map(k => ({ key: k, etag: '' })), directories: [] };
     },
+    async set(key, data) { fs.writeFileSync(file(key), String(data)); return { modified: true }; },
     async delete(key) { if (fs.existsSync(file(key))) fs.unlinkSync(file(key)); }
   };
 }
 
 function store(name) {
   if (process.env.LOCAL_BLOBS) return localStore(name);
-  return require('@netlify/blobs').getStore({ name, consistency: 'strong' });
+  return require('@netlify/blobs').getStore(name);
 }
 
 module.exports = { connect, store };

@@ -14,30 +14,15 @@ const isEmail = v => /^[^@\s<>"]{1,64}@[^@\s<>"]{1,190}\.[a-z]{2,24}$/i.test(v);
 const localDay = (d = new Date()) => new Date(d.getTime() + 2 * 3600e3).toISOString().slice(0, 10);
 const rid = () => crypto.randomBytes(4).toString('hex');
 
-async function bump(st, key, mutate) {
-  // incrément concurrent sûr : écriture conditionnelle sur l'ETag, quelques essais
-  for (let i = 0; i < 6; i++) {
-    const cur = await st.getWithMetadata(key, { type: 'json' });
-    const data = cur ? cur.data : {};
-    mutate(data);
-    const res = await st.setJSON(key, data, cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true });
-    if (!res || res.modified !== false) return true;
-  }
-  return false;
-}
-
+// Une entrée par visite, décrite dans sa clé (pas de lecture-écriture concurrente) :
+// v/<jour>/<nouvelle visite 0|1>/<page en base64url>/<site d'origine en base64url>/<horodatage>-<aléa>
+const b64 = t => t ? Buffer.from(t).toString('base64url') : '-';
 async function visite(b) {
   const p = clean(b.p, 200);
   if (!p.startsWith('/') || /^\/(admin|\.netlify)\b/.test(p)) return json(204, {});
   const page = p.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
   const ref = clean(b.r, 100).toLowerCase().replace(/[^a-z0-9.-]/g, '');
-  await bump(store('visites'), 'jour/' + localDay(), d => {
-    d.pv = (d.pv || 0) + 1;
-    if (b.n) d.v = (d.v || 0) + 1;
-    d.pages = d.pages || {};
-    if (d.pages[page] || Object.keys(d.pages).length < 300) d.pages[page] = (d.pages[page] || 0) + 1;
-    if (ref && b.n) { d.refs = d.refs || {}; if (d.refs[ref] || Object.keys(d.refs).length < 100) d.refs[ref] = (d.refs[ref] || 0) + 1; }
-  });
+  await store('visites').set(['v', localDay(), b.n ? 1 : 0, b64(page), b64(b.n ? ref : ''), Date.now() + '-' + rid()].join('/'), '1');
   return json(204, {});
 }
 

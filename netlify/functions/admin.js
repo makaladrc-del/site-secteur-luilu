@@ -23,10 +23,24 @@ async function resume(jours) {
   const days = [];
   const now = new Date();
   for (let i = jours - 1; i >= 0; i--) days.push(localDay(new Date(now.getTime() - i * 864e5)));
-  const visites = await Promise.all(days.map(async d => {
-    const v = await st.get('jour/' + d, { type: 'json' });
-    return { jour: d, visites: (v && v.v) || 0, pages: (v && v.pv) || 0, detail: v && v.pages || {}, refs: v && v.refs || {} };
-  }));
+  const dec = t => t === '-' ? '' : Buffer.from(t, 'base64url').toString('utf8');
+  const visites = [];
+  for (let i = 0; i < days.length; i += 15) {
+    visites.push(...await Promise.all(days.slice(i, i + 15).map(async d => {
+      const { blobs } = await st.list({ prefix: 'v/' + d + '/' });
+      const detail = {}, refs = {};
+      let v = 0;
+      blobs.forEach(x => {
+        const parts = x.key.split('/');
+        if (parts.length < 6) return;
+        if (parts[2] === '1') v++;
+        const page = dec(parts[3]), ref = dec(parts[4]);
+        detail[page] = (detail[page] || 0) + 1;
+        if (ref) refs[ref] = (refs[ref] || 0) + 1;
+      });
+      return { jour: d, visites: v, pages: blobs.length, detail, refs };
+    })));
+  }
   const pages = {}, refs = {};
   visites.forEach(v => {
     Object.entries(v.detail).forEach(([k, n]) => { pages[k] = (pages[k] || 0) + n; });
