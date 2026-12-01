@@ -44,6 +44,8 @@ Les données sont enregistrées par la fonction `netlify/functions/collecte.js` 
 
 ## Accès
 
+- Tableau de bord : `https://bespoke-llama-fa1160.netlify.app/admin/tableau-de-bord/` (même compte que l'admin).
+
 - Adresse de l'admin : `https://bespoke-llama-fa1160.netlify.app/admin/` (puis `https://secteurdeluilu.cd/admin/` quand le domaine pointera vers Netlify).
 - Mot de passe oublié : bouton « Mot de passe oublié ? » sur l'écran de connexion.
 - Ajouter ou retirer un administrateur : *Netlify › Identity*.
