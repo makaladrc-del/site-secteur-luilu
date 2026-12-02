@@ -6,6 +6,6 @@
   "photo": "/uploads/644929609153703978.jpeg",
   "alt": "",
   "description": "Viande de porc fraîche, découpée et pesée à la commande.",
-  "disponible": true,
+  "disponible": false,
   "ordre": 1
 }
